@@ -1,0 +1,10 @@
+@import url('https://fonts.googleapis.com/css2?family=Advent+Pro:ital,wght@0,100..900;1,100..900&family=Dosis:wght@200..800&family=Edu+QLD+Hand:wght@400..700&family=Michroma&family=Pacifico&family=Saira:ital,wght@0,100..900;1,100..900&display=swap');
+
+.container{
+    font-family: "Saira", sans-serif;
+    font-weight: 1;
+}
+.login_input::placeholder{
+    font-family: "Saira",sans-serif;
+    font-weight: 450;
+}

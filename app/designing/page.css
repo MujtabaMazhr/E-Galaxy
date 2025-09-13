@@ -1,0 +1,93 @@
+@import url('https://fonts.googleapis.com/css2?family=Advent+Pro:ital,wght@0,100..900;1,100..900&family=Dosis:wght@200..800&family=Edu+NSW+ACT+Cursive:wght@400..700&family=Edu+QLD+Hand:wght@400..700&family=Libertinus+Sans:ital,wght@0,400;0,700;1,400&family=Michroma&family=Mozilla+Headline:wght@200..700&family=Nata+Sans:wght@100..900&family=Oswald:wght@200..700&family=Pacifico&family=Saira:ital,wght@0,100..900;1,100..900&display=swap');
+
+.Container{
+    font-family: "Saira", sans-serif;
+    font-weight: 1;
+    margin-top: 45px;
+    opacity: .3;
+    animation: animation 2000ms ease-out 0s 1 alternate forwards;
+    cursor: default;
+}
+.Logo{
+    animation: animation 1100ms ease-out 0s 1 alternate forwards;
+    opacity: .3;
+    margin-top: 45px;
+    font-family: "Saira",sans-serif;
+    font-weight: 1;
+    cursor: default;
+    margin-left: -35px;
+}
+.address_input{
+    font-family: "Saira",sans-serif;
+    background-color: white;
+    width: 120px;
+    border: none;
+    border-radius: 2vw;
+    margin-top: 1vh;
+    height: 30px;
+    color: black;
+    font-size: 10px;
+}
+.address_input2{
+    font-family: "Saira",sans-serif;
+    background-color: white;
+    width: 120px;
+    border: none;
+    border-radius: 2vw;
+    margin-top: 1vh;
+    height: 30px;
+    color: black;
+    font-size: 10px;
+}
+@keyframes animation{
+    from{
+
+    }
+    to{
+        /*margin-top: 45px;*/
+        opacity: 1;
+    }
+}
+@keyframes text_icon_animation{
+    from{
+
+    }
+    to{
+        transform: rotateY(35deg);
+        opacity: 1;
+    }
+}
+@keyframes templates_icon_animation{
+    0%{
+        transform: rotateY(-30deg);
+    }
+    50%{
+        transform: rotateY(30deg);
+    }
+    100%{
+        transform: rotateY(0deg);
+    }
+}
+@keyframes images_animation{
+    from{}   
+    to{
+        opacity: 1;
+        margin-left: 0px;
+    }
+}
+@keyframes texts_animation{
+    from{}   
+    to{
+        opacity: 1;
+        position: relative;
+        top: -100px;
+    }
+}
+@keyframes close_texts_animation{
+    from{}   
+    to{
+        opacity: 1;
+        position: relative;
+        top: -350px;
+    }
+}

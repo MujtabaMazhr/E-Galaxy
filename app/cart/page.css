@@ -1,0 +1,31 @@
+@import url('https://fonts.googleapis.com/css2?family=Advent+Pro:ital,wght@0,100..900;1,100..900&family=Dosis:wght@200..800&family=Edu+QLD+Hand:wght@400..700&family=Michroma&family=Pacifico&family=Saira:ital,wght@0,100..900;1,100..900&display=swap');
+
+.Logo{
+    animation: animation 1100ms ease-out 0s 1 alternate forwards;
+    opacity: .3;
+    margin-top: 90px;
+    font-family: "Saira",sans-serif;
+    font-weight: 1;
+    cursor: default;
+    margin-left: -35px;
+}
+.Container{
+    font-family: "Saira", sans-serif;
+    font-weight: 1;
+    margin-top: 195px;
+    opacity: .3;
+    animation: animation 2000ms ease-out 0s 1 alternate forwards;
+    cursor: default;
+}
+.Container::-webkit-scrollbar{
+    height: 10px;
+}
+@keyframes animation{
+    from{
+
+    }
+    to{
+        margin-top: 60px;
+        opacity: 1;
+    }
+}

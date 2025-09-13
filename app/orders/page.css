@@ -1,0 +1,17 @@
+@import url('https://fonts.googleapis.com/css2?family=Advent+Pro:ital,wght@0,100..900;1,100..900&family=Dosis:wght@200..800&family=Edu+QLD+Hand:wght@400..700&family=Michroma&family=Pacifico&family=Saira:ital,wght@0,100..900;1,100..900&display=swap');
+.Container{
+    font-family: "Saira", sans-serif;
+    font-weight: 1;
+    cursor: default;
+}
+.address_input{
+    font-family: "Saira",sans-serif;
+    background-color: white;
+    width: 17vw;
+    margin-top: -1vh;
+    border: none;
+    border-radius: 15px;
+    height: 2vw;
+    color: black;
+    font-size: small;
+}

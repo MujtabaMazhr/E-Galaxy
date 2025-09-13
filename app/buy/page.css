@@ -1,0 +1,66 @@
+@import url('https://fonts.googleapis.com/css2?family=Advent+Pro:ital,wght@0,100..900;1,100..900&family=Dosis:wght@200..800&family=Edu+QLD+Hand:wght@400..700&family=Michroma&family=Pacifico&family=Saira:ital,wght@0,100..900;1,100..900&display=swap');
+.bg_video2{
+    transform: scaleX(-1);
+    opacity: .2;
+}
+@media (max-width:992px) {
+    .bg_video2{
+        position: relative;    
+        left: -20vw;
+    }
+}
+@media (max-width:742px) {
+    .bg_video2{
+        position: relative;    
+        left: -85vw;
+    }
+}
+@media (max-width:500px){
+    .bg_video2{
+        position: relative;
+        left: -150vw;
+    }
+}
+.content{
+    font-family: "Saira", sans-serif;
+    font-weight: 1;
+}
+.content:hover{
+    cursor: default;
+}
+@media (min-height:660px) and (max-width:1500px){
+    .product_picture{
+        margin-top: 60vh;
+    }
+    .content{
+        margin-top: 18vh;
+    }
+}
+.address_input{
+    font-family: "Saira",sans-serif;
+    background-color: white;
+    width: 15vw;
+    margin-top: -1vh;
+    border: none;
+    border-radius: 15px;
+    height: 2vw;
+    color: black;
+    font-size: small;
+}
+.address_input2{
+    font-family: "Saira",sans-serif;
+    background-color: white;
+    width: 15vw;
+    margin-top: -1vh;
+    margin-left: 6vw;
+    border: none;
+    border-radius: 15px;
+    height: 2vw;
+    color: black;
+    font-size: small;
+}
+.place_order_button{
+    font-family: "Saira",sans-serif;
+    font-weight: 1;
+    font-size: 10vw;
+}

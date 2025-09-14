@@ -2,7 +2,7 @@
 import {useEffect, useRef, useState} from "react";
 import "./page.css";
 
-export default function uploadPictures(){
+export default function Upload_Pictures(){
   let [number,setNumber] = useState(1);
   let [array,setArray] = useState([]);
   let [data_array1,setDataArray1] = useState([]),[data_array2,setDataArray2] = useState([]),[data_array3,setDataArray3] = useState([]),[data_array4,setDataArray4] = useState([]),[data_array5,setDataArray5] = useState([]);

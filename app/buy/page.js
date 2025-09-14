@@ -4,7 +4,7 @@ import { redirect, useSearchParams } from 'next/navigation';
 import { DotLottieReact } from '@lottiefiles/dotlottie-react';
 import "./page.css"
 
-export default function productBuyers(){
+export default function ProductBuyers(){
     let [show_animation,showAnimation] = useState(false);
     let video_ref = useRef(),[sizes_variable,setSizesVariable] = useState(""),[payment_method,setPaymentMethod] = useState(""),sizes_ref = useRef(),[show_order_details,showOrderDetails] = useState(false),[show_button,setShowButton] = useState(false),[show_button2,setShowButton2] = useState(false),list_refs = [useRef(),useRef(),useRef()];
     let [address,setAddress] = useState(),[landmark,setLandmark] = useState();

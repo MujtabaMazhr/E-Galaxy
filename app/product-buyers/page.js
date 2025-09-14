@@ -3,7 +3,7 @@ import { useState,useRef,useEffect } from "react"
 import { useRouter } from "next/navigation";
 import { DotLottieReact } from '@lottiefiles/dotlottie-react';
 
-export default function productBuyers(){
+export default function Product_Buyers(){
     let [show_animation,showAnimation] = useState(true);
     setTimeout(()=>{showAnimation(false)},2000);
     return(

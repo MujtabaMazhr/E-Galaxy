@@ -5,9 +5,11 @@ import Link from "next/link";
 import "./page.css"
 
 export default function Room6(){
-    let [showBot,setshowBot] = useState(false),[product_name,setProductName] = useState([]),[product_price,setProductPrice] = useState([]),[product_size,setProductSize] = useState([]),[order_number,setOrderNumber] = useState(localStorage.getItem("order_number"));
+    let [showBot,setshowBot] = useState(false),[product_name,setProductName] = useState([]),[product_price,setProductPrice] = useState([]),[product_size,setProductSize] = useState([]),[order_number,setOrderNumber] = useState("");
+    useEffect(()=>{if (typeof window !== "undefined"){setOrderNumber(localStorage.getItem("order_number"));}},[])
     let [show_product_info,showProductInfo] = useState(false),[product_id,setProductId] = useState(""),[reverse_animation,setReverseAnimation] = useState("product_info_animation 1.5s ease-out 0s 1 alternate forwards"),[shirt_reverse_animation,setShirtReverseAnimation] = useState("");
-    let product_names = [],cart_products = [[],[],[]],[username,setUserName] = useState(localStorage.getItem("username")),[phone_number,setPhoneNumber] = useState(localStorage.getItem("phone_number")),[discount_offer,setDiscountOffer] = useState(0);
+    let product_names = [],cart_products = [[],[],[]],[username,setUserName] = useState(""),[phone_number,setPhoneNumber] = useState(""),[discount_offer,setDiscountOffer] = useState(0);
+    useEffect(()=>{if (typeof window !== "undefined"){setPhoneNumber(localStorage.getItem("phone_number"));}},[])
     let [show_offer_board,showOfferBoard] = useState(false),[get_offer,setGetOffer] = useState(false),[offer,setOffer] = useState(""),[deal_completed,setDealCompleted] = useState(false),[show_final_deal,setShowFinalDeal] = useState(false);
     let [bot_opacity,setBotOpacity] = useState(1),tokens_array = [],[tokens,setTokens] = useState([]);
     let [show_filtered_orders,setFilteredOrders] = useState(false),prompt_ref = useRef(null),[show_warning,showWarning] = useState(false),[top_position,setTopPosition] = useState("0px");
@@ -85,7 +87,7 @@ export default function Room6(){
     }
     /*Don't Change the Code.*/
     async function getResponse(){
-      let fetching = await fetch("/api/data");
+      let fetching = await fetch("https://e-galaxy-server.up.railway.app/api/data");
       let response = await fetching.json();
       return response;
     }
@@ -100,7 +102,7 @@ export default function Room6(){
       else{showWarning(true);}
     }
     async function sendCartData(data){
-      const fetching = await fetch("/api/cart",{
+      const fetching = await fetch("https://e-galaxy-server.up.railway.app/api/cart",{
         method: "POST",
         headers: {"Content-Type":"application/json"},
         body: JSON.stringify({"products_to_cart":{data0:data[0],data1:data[1],data2:data[2]},"username":`${username}`})
@@ -118,7 +120,7 @@ export default function Room6(){
       setTimeout(()=>{window.location.href = "/cart";},1000);
     }
     async function fetchOffer(){
-        const fetching = await fetch("/api/get_discount");
+        const fetching = await fetch("https://e-galaxy-server.up.railway.app/api/get_discount");
         const response = await fetching.json();
         return response;
     }
@@ -131,7 +133,7 @@ export default function Room6(){
     }
     if (show_offer_board==true){setInterval(()=>{getOffer();},3000);}
     async function getDiscountResponse(){
-      const fetching = await fetch("/api/get_discount",{
+      const fetching = await fetch("https://e-galaxy-server.up.railway.app/api/get_discount",{
         method: "POST",
         headers: {"Content-Type":"application/json"},
         body: JSON.stringify({offer:`${discount_offer}`,profile_name:`${username}`,product_details:`${[product_name[product_id],product_price[product_id],product_size[product_id]]}`})
@@ -144,7 +146,7 @@ export default function Room6(){
         console.log("Discount Offer Data from Server: ",data);setShowFinalDeal(true);
     }
     async function getDiscountResponse2(){
-      const fetching = await fetch("/api/get_discount",{
+      const fetching = await fetch("https://e-galaxy-server.up.railway.app/api/get_discount",{
         method: "POST",
         headers: {"Content-Type":"application/json"},
         body: JSON.stringify({offer:`${offer}`,profile_name:`${username}`,final_offer:""})
@@ -202,7 +204,7 @@ export default function Room6(){
       error.target.style.display = "none"
     }
     async function getResponse3(index){
-      const fetching = await fetch("/api/designing",{
+      const fetching = await fetch("https://e-galaxy-server.up.railway.app/api/designing",{
         method: "POST",
         headers: {"Content-Type":"application/json"},
         body: JSON.stringify({"product_details":[product_name[index],product_price[index],product_size[index]],"username":`${username}`})
@@ -250,7 +252,7 @@ export default function Room6(){
     }
     useEffect(()=>{showWarning(false);},[])
     console.log("Show Orders: ",show_filtered_orders);
-    localStorage.setItem("order_number",order_number);
+    useEffect(()=>{if (typeof window !== "undefined"){localStorage.setItem("order_number",order_number);}},[]);
     return(
         <>
           <div style={{width:"100vw",height:"100vh",overflow:"hidden"}}>

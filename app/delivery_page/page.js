@@ -3,14 +3,15 @@ import { useState,useRef,useEffect } from "react"
 import "./page.css"
 
 export default function Delivery_Page(){
-    let [orders,setOrders] = useState([]),[array,setArray] = useState([]),[profile_name,setProfileName] = useState(localStorage.getItem("delivery_boy_name"));
+    let [orders,setOrders] = useState([]),[array,setArray] = useState([]),[profile_name,setProfileName] = useState("");
+    if (typeof window !== "undefined"){setProfileName(localStorage.getItem("delivery_boy_name"));}
     let [delivery_man,setDeliveryMan] = useState(""),array2 = [];
-    let [product_name,setProductName] = useState(""),[product_price,setProductPrice] = useState(""),[quantity,setQuantity] = useState(""),[product_size,setProductSize] = useState(""),[address,setAddress] = useState(""),[landmark,setLandmark] = useState(""),[username,setUsername] = useState(""),[order_number,setOrderNumber] = useState(""),[payment_method,setPaymentMethod] = useState("");
+    let [product_name,setProductName] = useState(""),[product_price,setProductPrice] = useState(""),[quantity,setQuantity] = useState(""),[product_size,setProductSize] = useState(""),[address,setAddress] = useState(""),[landmark,setLandmark] = useState(""),[username,setUsername] = useState(""),[order_number,setOrderNumber] = useState(""),[payment_method,setPaymentMethod] = useState(""),[phone_number,setPhoneNumber] = useState("");
     let [order_completed,setOrderCompleted] = useState(false),[show_login,showLogin] = useState(false),input_ref = useRef();
     let previous_order_numbers = [];
     if (profile_name==null){setProfileName("");}
     async function fetchData(){
-        const fetching = await fetch("/api/deliveries");
+        const fetching = await fetch("https://e-galaxy-server.up.railway.app/api/deliveries");
         const response = await fetching.json();
         return response;
     }
@@ -19,11 +20,11 @@ export default function Delivery_Page(){
         console.log("Data: ",data.order_delivery);setDeliveryMan(data.order_delivery[0].order.Man_Index)
         //array.push(data.order_delivery);console.log("Order Deliveries: ",array);
         //array2.push(data.order_delivery);setArray(array2);
-        setProductName(data.order_delivery[data.order_delivery.length-1].order.Product_Name);setProductPrice(data.order_delivery[data.order_delivery.length-1].order.Product_Price);setQuantity(data.order_delivery[data.order_delivery.length-1].order.Quantity);setProductSize(data.order_delivery[data.order_delivery.length-1].order.Product_Size);setAddress(data.order_delivery[data.order_delivery.length-1].order.Address);setLandmark(data.order_delivery[data.order_delivery.length-1].order.Landmark);setUsername(data.order_delivery[data.order_delivery.length-1].order.Username);setOrderNumber(data.order_delivery[data.order_delivery.length-1].order.Order_Number);setPaymentMethod(data.order_delivery[data.order_delivery.length-1].order.Payment_Method);
+        setProductName(data.order_delivery[data.order_delivery.length-1].order.Product_Name);setProductPrice(data.order_delivery[data.order_delivery.length-1].order.Product_Price);setQuantity(data.order_delivery[data.order_delivery.length-1].order.Quantity);setProductSize(data.order_delivery[data.order_delivery.length-1].order.Product_Size);setAddress(data.order_delivery[data.order_delivery.length-1].order.Address);setLandmark(data.order_delivery[data.order_delivery.length-1].order.Landmark);setUsername(data.order_delivery[data.order_delivery.length-1].order.Username);setOrderNumber(data.order_delivery[data.order_delivery.length-1].order.Order_Number);setPaymentMethod(data.order_delivery[data.order_delivery.length-1].order.Payment_Method);setPhoneNumber(data.order_delivery[data.order_delivery.length-1].order.Phone_Number);
         console.log("Order Number: ",order_number);
     }
     async function postMessage(){
-        const fetching = await fetch("/api/order_completion",{
+        const fetching = await fetch("https://e-galaxy-server.up.railway.app/api/order_completion",{
             method: "POST",
             headers: {"Content-Type":"application/json"},
             body: JSON.stringify({"completion_message":`By ${profile_name} ${product_name}, ${product_price}, ${address}, ${landmark} Completed.`,"delivery_man":`${profile_name}`,"Order_Number":`${order_number}`})
@@ -55,6 +56,7 @@ export default function Delivery_Page(){
                    <div style={{display:"inline"}}>
                        <div>Username: {username}</div>
                        <div>Order Number: {order_number}</div>
+                       <div>Phone Number: {phone_number}</div>
                        <div>Name: {product_name}</div>
                        <div>Price: {product_price}</div>
                        <div>Size: {product_size}</div>
@@ -96,7 +98,7 @@ export default function Delivery_Page(){
         }
     }
     console.log("Profile Name: ",profile_name);
-    localStorage.setItem("delivery_boy_name",profile_name);
+    if (typeof window !== "undefined"){localStorage.setItem("delivery_boy_name",profile_name);}
     return(
         <>
           <div className="container">

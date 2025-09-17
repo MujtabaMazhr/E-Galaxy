@@ -8,7 +8,10 @@ export default function Designing(){
     let [product_name,setProductName] = useState(""),[product_price,setProductPrice] = useState(""),[product_size,setProductSize] = useState(""),[design_sizes,setDesignSizes] = useState("");
     let array = [[],[],[]],[display_design,setDisplayDesign] = useState(false),[design_name,setDesignName] = useState("");
     let [show_images,setShowImages] = useState(false),[show_texts,setShowTexts] = useState(false),[show_designs,setShowDesigns] = useState(false),[top_margin,setTopMargin] = useState("-85vh"),[top_margin2,setTopMargin2] = useState(0);
-    let [username,setUsername] = useState(localStorage.getItem("username")),[image1,setImage1] = useState(""),[show_image1,setShowImage1] = useState(false),[order_number,setOrderNumber] = useState(localStorage.getItem("order_number")),[phone_number,setPhoneNumber] = useState(localStorage.getItem("phone_number")),[payment_method,setPaymentMethod] = useState("");
+    let [username,setUsername] = useState(""),[image1,setImage1] = useState(""),[show_image1,setShowImage1] = useState(false),[order_number,setOrderNumber] = useState(""),[phone_number,setPhoneNumber] = useState(""),[payment_method,setPaymentMethod] = useState("");
+    if (typeof window !== "undefined"){setUsername(localStorage.getItem("username"));}
+    if (typeof window !== "undefined"){setOrderNumber(localStorage.getItem("order_number"));}
+    if (typeof window !== "undefined"){setPhoneNumber(localStorage.getItem("phone_number"));}
     let images1_array = [],[images1,setImages1] = useState([]),[positionX,setPositionX] = useState(0),[positionY,setPositionY] = useState(0),[size,setSize] = useState(45),[top_position,setTopPosition] = useState(5);
     let [show_controls,setShowControls] = useState(false),[selected_image1,setSelectedImage1] = useState("Image"),[selected_image2,setSelectedImage2] = useState(""),[selected_image3,setSelectedImage3] = useState(""),[image3,setImage3] = useState(""),[selected_text,setSelectedText] = useState("");
     let [positionX2,setPositionX2] = useState(40),[positionY2,setPositionY2] = useState(-10),[size2,setSize2] = useState(10),[positionX3,setPositionX3] = useState(-10),[positionY3,setPositionY3] = useState(5),[size3,setSize3] = useState(50),[margin_top1,setMarginTop1] = useState(56),[margin_top2,setMarginTop2] = useState(-50),[variable,setVariable] = useState(0),[margin_top3,setMarginTop3] = useState("-210"),[margin_top4,setMarginTop4] = useState(0);
@@ -17,7 +20,7 @@ export default function Designing(){
     let input_refs = [useRef(),useRef()],list_refs = [useRef(),useRef(),useRef()],list_refs2 = [useRef(),useRef(),useRef(),useRef(),useRef()];
     useEffect(()=>{document.title = "E-Galaxy - Design Your Clothes"},[])
     async function fetchData(){
-      const fetching = await fetch(`/api/designing?username=${username}`);
+      const fetching = await fetch(`https://e-galaxy-server.up.railway.app/api/designing?username=${username}`);
       const response = await fetching.json();
       return response;
     }
@@ -269,7 +272,7 @@ export default function Designing(){
      window.scrollY({top:"500px",behavior:"smooth"})
     }
     async function getDesignResponse(){
-      let fetching = await fetch("/api/design_images",{
+      let fetching = await fetch("https://e-galaxy-server.up.railway.app/api/design_images",{
         method: "POST",
         headers: {"Content-Type":"application/json"},
         body: JSON.stringify({"product_name":`${product_name}`,"product_price":`${product_price}`,"product_size":`${product_size}`,"address":`${input_refs[0].current.value}`,"landmark":`${input_refs[1].current.value}`,"username":`${username}`,"design":`${design}`,"phone_number":`${phone_number}`,"payment_method":`${payment_method}`,"order_number":`${order_number}`})
@@ -317,7 +320,7 @@ export default function Designing(){
       if (design_sizes[0][0].includes("Small")){list.push(<li ref={list_refs2[4]} onClick={selectSize}>S</li>);}
       return list;
     }
-    localStorage.setItem("order_number",order_number);
+    if (typeof window !== "undefined"){localStorage.setItem("order_number",order_number);}
     return(
         <>
          <div ref={design_ref}>

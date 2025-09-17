@@ -4,10 +4,12 @@ import Link from "next/link";
 import "./page.css"
 
 export default function Cart(){
-    let [username,setUserName] = useState(localStorage.getItem("username")),[cart_products,setCartProducts] = useState([]),carts_array = [],usernames = [],[profile_names,setProfileNames] = useState([]);
+    let [cart_products,setCartProducts] = useState([]),carts_array = [],usernames = [],[profile_names,setProfileNames] = useState([]);
+    let username = "";
+    if (typeof window !== "undefined"){username = localStorage.getItem("username");}
     useEffect(()=>{document.title = "E-Galaxy - Cart"},[])
     async function getResponse(){
-        const fetching = await fetch("/api/cart",{
+        const fetching = await fetch("https://e-galaxy-server.up.railway.app/api/cart",{
             method: "POST",
             headers: {"Content-Type":"application/json"},
             body: JSON.stringify({profile_name:`${username}`})
@@ -28,7 +30,7 @@ export default function Cart(){
         }
         console.log("Carts Products SIzes: ",cart_products[0].data2[0]);
     }
-    getData();
+    if (username!=null){getData();}
     function colorButton1(event){event.target.style.backgroundColor = "rgb(120,120,255)"}
     function discolorButton1(event){
       event.target.textContent = "Buy Now"

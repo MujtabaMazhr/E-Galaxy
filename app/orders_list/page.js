@@ -10,10 +10,12 @@ export default function Orders_List(){
     let array = [[],[],[],[],[],[],[],[]],[order_completion_message,setOrderCompletionMessage] = useState("");
     let orders_list = [],[show_custom_orders,showCustomOrders] = useState(false),[show_return_ui,showReturnUI] = useState(false);
     let designs = [[],[],[],[],[],[]],refs = [useRef(null),useRef(null),useRef(null),useRef(null),useRef(null),useRef(null)],[selected_reason,setSelectedReason] = useState(""),[show_animation,setShowAnimation] = useState(false),[show_camera,setShowCamera] = useState(false);
-    let username = localStorage.getItem("username"),phone_number = localStorage.getItem("phone_number"),[request,setRequest] = useState(""),[request_index,setRequestIndex] = useState(0);
+    let username = "",phone_number = "",[request,setRequest] = useState(""),[request_index,setRequestIndex] = useState(0);
+    if (typeof window!=="undefined"){username = localStorage.getItem("username");}
+    if (typeof window!=="undefined"){phone_number = localStorage.getItem("phone_number");}
     useEffect(()=>{document.title = "E-Galaxy - Orders-List"},[])
     async function getResponse(){
-        const fetching = await fetch(`/api/orders?username=${username}`);
+        const fetching = await fetch(`https://e-galaxy-server.up.railway.app/api/orders?username=${username}`);
         const response = await fetching.json();
         return response;
     }
@@ -30,21 +32,21 @@ export default function Orders_List(){
     }
     useEffect(()=>{getData();},[]);
     async function takeMessage(){
-        const fetching = await fetch("/api/order_completion");
+        const fetching = await fetch("https://e-galaxy-server.up.railway.app/api/order_completion");
         const response = await fetching.json();
         return response;
     }
     async function getCompletedOrderMessage(){
         let message = await takeMessage();
-        console.log("Message: ",message);
+        console.log("Message: ",message.order_details[message.order_details.length-1]);
         for (let index=0;index<=product_name.length-1;index++){
-            if ((message.order_details[0].Order_Number==order_number[index])||(message.order_details[0].Order_Number==design_number[index])){setOrderCompletionMessage(message.order_details[0].Order_Number);}
+            if ((message.order_details[message.order_details.length-1].Order_Number==order_number[index])||(message.order_details[message.order_details.length-1].Order_Number==design_number[index])){setOrderCompletionMessage(message.order_details[message.order_details.length-1].Order_Number);}
         }
     }
     getCompletedOrderMessage();console.log("Order Completion Message: ",order_completion_message);
     console.log("Product Size: ",product_size);console.log("Product Quantity: ",quantity);console.log("Address: ",address);
     async function getResponse2(){
-        const fetching = await fetch("/api/design_images");
+        const fetching = await fetch("https://e-galaxy-server.up.railway.app/api/design_images");
         const response = await fetching.json();
         return response;   
     }
@@ -111,7 +113,7 @@ export default function Orders_List(){
         if ((selected_reason!="Don't Get what I have Ordered"||selected_reason!="There is a Defact in the Parcel")){sendInfo();}
     }
     async function getResponse3(image){
-      const fetching = await fetch("/api/return_products",{
+      const fetching = await fetch("https://e-galaxy-server.up.railway.app/api/return_products",{
         method: "POST",
         headers: {"Content-Type":"application/json"},
         body: JSON.stringify({"data":`${image}`,"username":`${username}`,"phone_number":`${phone_number}`,"address":`${address[request_index]}`,"landmark":`${landmark[request_index]}`,"order_number":`${order_number[request_index]}`,"price":`${product_price[request_index]}`})
@@ -175,7 +177,7 @@ export default function Orders_List(){
     }
     function openCamera(){console.log("Open the Camera Here,");}
     async function takeRequest1(){
-        const fetching = await fetch(`/api/request1?username=${username}`);
+        const fetching = await fetch(`https://e-galaxy-server.up.railway.app/api/request1?username=${username}`);
         const response = await fetching.json();
         return response;
     }

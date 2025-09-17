@@ -4,19 +4,22 @@ import "./page.css"
 
 export default function Orders(){
     let [orders_length,setOrdersLength] = useState(0),[orders,setOrders] = useState([]),[order_conditions,setOrderConditions] = useState([]);
-    let order_conditions_array = [],input_refs = [useRef()],[orders_count,setOrdersCount] = useState(JSON.parse(localStorage.getItem("count")));
+    let order_conditions_array = [],input_refs = [useRef()],[orders_count,setOrdersCount] = useState("");
+    if (typeof window !== "undefined"){setOrdersCount(JSON.parse(localStorage.getItem("count")));}
     let order_sent = [],[server_discount_offer,setServerDiscountOffer] = useState("1"),[offer,setOffer] = useState("");
     let button_ref = [],[username,setUserName] = useState("a"),[flex_margin,setFlexMargin] = useState("0px"),[message,setMessage] = useState("");
     let [delivery_man,setDeliveryMan] = useState("");
     useEffect(()=>{document.title = "E-Galaxy - Orders"},[])
     if (orders_count==null){setOrdersCount(-1);}
     for (let index=0;index<=100;index++){
+      if (typeof window !== "undefined"){
         order_sent[index] = localStorage.getItem(`Order_Index${index}`);
         if (order_sent[index]==null){order_sent[index] = "Start";}
+      }
     }
     //let [address,setAddress] = useState(),[landmark,setLandmark] = useState(),[name,setName] = useState(),[sizes_variable,setSizesVariable] = useState(),[quantity,setQuantity] = useState();
     async function fetchData(){
-        const fetching = await fetch(`/api/orders?message=${"server"}`);
+        const fetching = await fetch(`https://e-galaxy-server.up.railway.app/api/orders?message=${"server"}`);
         const response = await fetching.json();
         return response;
     }
@@ -28,7 +31,7 @@ export default function Orders(){
         //console.log("Orders Username: ",orders[index].order_details.Username);
     }
     async function fetchOffer(){
-        const fetching = await fetch("/api/get_discount");
+        const fetching = await fetch("https://e-galaxy-server.up.railway.app/api/get_discount");
         const response = await fetching.json();
         console.log("Response.json: ",response);
         return response;
@@ -39,19 +42,22 @@ export default function Orders(){
         if (offer_data.offer!=offer){setOffer(offer_data.offer);}
         if (offer_data.final_offer==""){console.log("Deal Completed.");}
     }
-    getData();getOffer();//console.log("Username: ",username);
+    getData();//getOffer();//console.log("Username: ",username);
     async function fetchMessage(){
-        const fetching = await fetch("/api/order_completion");
+        const fetching = await fetch("https://e-galaxy-server.up.railway.app/api/order_completion");
         const response = await fetching.json();
         return response;
     }
     async function getMessage(){
       let data = await fetchMessage();
-      console.log("Order Completion Message: ",data);setMessage(data.order_details[0].completion_message);setDeliveryMan(data.order_details[0].delivery_man);
+      setMessage(data.order_details[data.order_details.length-1].completion_message);setDeliveryMan(data.order_details[0].delivery_man);
+      //console.log("Order Completion Message: ",data.order_details[data.order_details.length-1].completion_message);
       for (let index=0;index<=orders_length-1;index++){
-        if (data.order_details[0].Order_Number.includes(orders[index].order_details.Order_Number)){
+        if (data.order_details[data.order_details.length-1].Order_Number.includes(orders[index].order_details.Order_Number)){
           console.log("Order Index: ",index);
-          button_ref[index].current.textContent = "Completed";
+          //button_ref[index].current.textContent = "Completed";
+          order_sent[index] = "Completed";
+          if (typeof window!=="undefined"){localStorage.setItem(`Order_Index${index}`,order_sent[index]);}
         }
       }
     }
@@ -61,7 +67,7 @@ export default function Orders(){
         if (event.key=="Enter"){setServerDiscountOffer(`${event.target.value}`);getDiscount(event.target.value);setOffer("");}
     }
     async function getDiscountResponse(value){
-      const fetching = await fetch("/api/get_discount",{
+      const fetching = await fetch("https://e-galaxy-server.up.railway.app/api/get_discount",{
         method: "POST",
         headers: {"Content-Type":"application/json"},
         body: JSON.stringify({offer:`${value}`,profile_name:`${username}`,server:""})
@@ -74,7 +80,7 @@ export default function Orders(){
       console.log("Discount Offer Data from Server: ",data);
     }
     async function getDiscountResponse2(value){
-      const fetching = await fetch("/api/get_discount",{
+      const fetching = await fetch("https://e-galaxy-server.up.railway.app/api/get_discount",{
         method: "POST",
         headers: {"Content-Type":"application/json"},
         body: JSON.stringify({offer:`${value}`,profile_name:`${username}`,final_offer:""})
@@ -85,7 +91,7 @@ export default function Orders(){
     for (let index=0;index<=orders_length-1;index++){order_conditions_array.push("Started...");}
     for (let index=0;index<=100;index++){button_ref.push(useRef());/*console.log("Button Ref's Index: ",index);console.log("Button Refs Array: ",button_ref);*/}
     async function postData(index){
-        const fetching = await fetch("/api/deliveries",{
+        const fetching = await fetch("https://e-galaxy-server.up.railway.app/api/deliveries",{
             method: "POST",
             headers: {"Content-Type":"application/json"},
             body: JSON.stringify({"order_delivery":"","order":{"Product_Name":`${orders[index].order_details.Product_Name}`,"Product_Price":`${orders[index].order_details.Product_Price}`,"Product_Size":`${orders[index].order_details.Product_Size}`,"Quantity":`${orders[index].order_details.Quantity}`,"Address":`${orders[index].order_details.Address}`,"Landmark":`${orders[index].order_details.Landmark}`,"Man_Index":`${input_refs[0].current.value}`,"Username":`${orders[index].order_details.Username}`,"Phone_Number":`${orders[index].order_details.Phone_Number}`,"Order_Number":`${orders[index].order_details.Order_Number}`,"Payment_Method":`${orders[index].order_details.Payment_Method}`}})
@@ -112,6 +118,13 @@ export default function Orders(){
         }
     }
     for (let index=0;index<=orders_length-1;index++){order_sent.push("Start");}
+    /*for (let index=0;index<=orders_length-1;index++){
+      if (index>0&&button_ref.current){
+        if (index>index-1&&button_ref[index].current.textContent=="Completed"){
+          button_ref[index].current.textContent = "Completed";
+        }
+      }
+    }*/
     function showOrders(){
         let cards = [];
         for (let index=orders.length-1;index>=0;index--){

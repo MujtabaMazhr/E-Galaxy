@@ -7,7 +7,7 @@ export default function Return_Products(){
     let [design,setDesign] = useState(""),array = [],[usernames,setUsernames] = useState([]),[phone_numbers,setPhoneNumbers] = useState([]),[addresses,setAddresses] = useState([]),[landmarks,setLandmarks] = useState([]),[order_numbers,setOrderNumbers] = useState([]),[prices,setPrices] = useState([]);
     let info_arrays = [[],[],[],[],[],[]];
     async function getResponse(){
-        const fetching = await fetch("/api/return_products");
+        const fetching = await fetch("https://e-galaxy-server.up.railway.app/api/return_products");
         const response = await fetching.json();
         return response;
     }
@@ -23,7 +23,7 @@ export default function Return_Products(){
     }
     getData();
     async function takeResponse(message,index){
-        const fetching = await fetch("/api/request1",{
+        const fetching = await fetch("https://e-galaxy-server.up.railway.app/api/request1",{
             method: "POST",
             headers: {"Content-Type":"application/json"},
             body: JSON.stringify({request:`${message}`,order_number:`${order_numbers[index]}`,username:`${usernames[index]}`})

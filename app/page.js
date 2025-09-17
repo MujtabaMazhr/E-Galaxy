@@ -4,8 +4,12 @@ import Link from "next/link";
 import "./page.css"
 
 export default function Main() {
-  let [username,setUsername] = useState(localStorage.getItem("username")),[phone_number,setPhoneNumber] = useState(localStorage.getItem("phone_number")),[password,setPassword] = useState(localStorage.getItem("password"));
-  let [profile_picture,setProfilePicture] = useState(localStorage.getItem("profile_picture")),[show_login_ui,setShowLoginUI] = useState(false);
+  let [username,setUsername] = useState(""),[phone_number,setPhoneNumber] = useState(""),[password,setPassword] = useState("");
+  if (typeof window !=="undefined"){setUsername(localStorage.getItem("username"));}
+  if (typeof window !=="undefined"){setPhoneNumber(localStorage.getItem("phone_number"));}
+  if (typeof window !=="undefined"){setPassword(localStorage.getItem("password"));}
+  let [profile_picture,setProfilePicture] = useState(""),[show_login_ui,setShowLoginUI] = useState(false);
+  if (typeof window!=="undefined"){setProfilePicture(localStorage.getItem("profile_picture"))}
   let [select_picture,setSelectPicture] = useState(false),input_refs = [useRef(null),useRef(null),useRef(null)];
   let [show_error1,setShowError1] = useState(false),[show_error2,setShowError2] = useState(false),[show_error3,setShowError3] = useState(false);
   if (username==null){setUsername("");}
@@ -135,11 +139,10 @@ export default function Main() {
             <Link href={{pathname:"/"}}><div style={{marginLeft:"10px"}}>About Us</div></Link>
             <div style={{marginLeft:"100px",}}>Follow Us</div>
           </div>
-          <div style={{display:'flex',position:"relative",top:"-35px",left:"275px",flexWrap:"wrap",gap:"15px",width:"100px"}}>
-            <Link href={{pathname:"https://www.x.com/GalaxyE584"}}><img src="https://images.seeklogo.com/logo-png/49/2/twitter-x-logo-png_seeklogo-492397.png" style={{filter:"invert(1)",width:"30px",height:"30px",marginTop:"30px"}}></img></Link>
-            <Link href={{pathname:"/"}}><img src="/youtube_icon.png" style={{filter:"invert(1)",width:"30px",height:"30px",marginTop:"30px"}}></img></Link>
-            <Link href={{pathname:"https://www.facebook.com/61580630284071/"}}><img src="/facebook_icon.png" style={{filter:"invert(1)",width:"30px",height:"30px",marginTop:"10px"}}></img></Link>
-            <Link href={{pathname:"https://www.instagram.com/egal.axy/"}}><img src="/instagram_icon.png" style={{filter:"invert(1)",width:"30px",height:"30px",marginTop:"10px"}}></img></Link>
+          <div style={{display:'flex',position:"relative",top:"-35px",left:"275px",gap:"15px",width:"100px"}}>
+            <Link href={{pathname:"https://www.x.com/GalaxyE584"}}><img src="https://images.seeklogo.com/logo-png/49/2/twitter-x-logo-png_seeklogo-492397.png" style={{filter:"invert(1)",width:"30px",height:"30px",marginTop:"57px"}}></img></Link>
+            <Link href={{pathname:"https://www.facebook.com/61580630284071/"}}><img src="/facebook_icon.png" style={{filter:"invert(1)",width:"42px",height:"42px",marginTop:"50px"}}></img></Link>
+            <Link href={{pathname:"https://www.instagram.com/egal.axy/"}}><img src="/instagram_icon.png" style={{filter:"invert(1)",width:"42px",height:"42px",marginTop:"50px"}}></img></Link>
           </div>
           <div style={{marginLeft:"14px"}}>Copyright © 2025 E-Galaxy All rights reserved.</div>
           </div>

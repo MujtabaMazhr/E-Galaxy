@@ -1,17 +1,30 @@
 "use client"
 import { useState,useRef,useEffect } from "react"
-import { redirect, useSearchParams } from 'next/navigation';
 import { DotLottieReact } from '@lottiefiles/dotlottie-react';
+import { Suspense } from "react";
 import "./page.css"
 
 export default function ProductBuyers(){
     let [show_animation,showAnimation] = useState(false);
     let video_ref = useRef(),[sizes_variable,setSizesVariable] = useState(""),[payment_method,setPaymentMethod] = useState(""),sizes_ref = useRef(),[show_order_details,showOrderDetails] = useState(false),[show_button,setShowButton] = useState(false),[show_button2,setShowButton2] = useState(false),list_refs = [useRef(),useRef(),useRef()];
     let [address,setAddress] = useState(),[landmark,setLandmark] = useState();
-    const search_parameters = useSearchParams();
-    let name = search_parameters.get("name"),price = search_parameters.get("price"),size = search_parameters.get("size"),[quantity,setQuantity] = useState(1),username = localStorage.getItem("username"),phone_number = search_parameters.get("phone_number"),input_refs = [useRef(),useRef()],[order_number,setOrderNumber] = useState(localStorage.getItem("order_number"));
+    let [name,setName] = useState(""),[price,setPrice] = useState(""),[size,setSize] = useState(""),[phone_number,setPhoneNumber] = useState("");
+    useEffect(()=>{
+      //const search_parameters = useSearchParams();
+      const search_parameters = new URLSearchParams(window.location.search);
+      /*let name = search_parameters.get("name");
+      let price = search_parameters.get("price");
+      let size = search_parameters.get("size");
+      let phone_number = search_parameters.get("phone_number");*/
+      setName(search_parameters.get("name"));setPrice(search_parameters.get("price"));setSize(search_parameters.get("price"));setPhoneNumber(search_parameters.get("phone_number"));
+    },[]);
+    let [quantity,setQuantity] = useState(1),username = "",input_refs = [useRef(),useRef()],[order_number,setOrderNumber] = useState("")
+    if (typeof window!=="undefined"){username = localStorage.getItem("username");}
+    useEffect(()=>{
+      if (typeof window!=="undefined"){setOrderNumber(localStorage.getItem("order_number"));}
+    },[]);
     if (video_ref.current){video_ref.current.playbackRate = 0.76;}
-    setTimeout(()=>{showAnimation(false)},2000);console.log("Wnted Size: ",size);
+    setTimeout(()=>{showAnimation(false)},2000);
     useEffect(()=>{document.title = "E-Galaxy - Buy"},[])
     function displayPicture(event){
       const listItems = event.target.parentNode.querySelectorAll("li");
@@ -64,7 +77,7 @@ export default function ProductBuyers(){
       setPaymentMethod(event.target.textContent);console.log(event.target.textContent);
     }
     async function fetchData(){
-      let response = await fetch("api/orders/",{
+      let response = await fetch("https://e-galaxy-server.up.railway.app/api/orders",{
         method: "POST",
         headers: {"Content-Type":"application/json"},
         body: JSON.stringify({"order":"","order_details":{"Product_Name":`${name}`,"Product_Price":`${price}`,"Product_Size":`${sizes_variable}`,"Quantity":`${quantity}`,"Address":`${address}`,"Landmark":`${landmark}`,"Username":`${username}`,"Order_Number":`${order_number}`,"Payment_Method":`${payment_method}`,"Phone_Number":`${phone_number}`}})
@@ -106,7 +119,7 @@ export default function ProductBuyers(){
       }
       return code;
     }
-    localStorage.setItem("order_number",order_number);
+    if (typeof window !== "undefined"){localStorage.setItem("order_number",order_number);}
     return(
         <>
           <div style={{width:"100vw",height:"100vh",overflow:"hidden"}} className="bg_video">
@@ -115,7 +128,7 @@ export default function ProductBuyers(){
           </div>
           <div style={{width:"100vw",height:"100vh",position:"relative",top:"-200vh",overflowY:"visible"}} className="content">
             {show_animation==false&&<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Solid_black.svg/1024px-Solid_black.svg.png" style={{width:"200vw",height:"300vh",position:"relative",top:"",opacity:"0"}}></img>}
-            <div className="Product_Info">{show_animation==false&&showProduct()}</div> 
+            <Suspense fallback={<div></div>}><div className="Product_Info">{show_animation==false&&showProduct()}</div> </Suspense>
             <div style={{display:"flex",justifyContent:"center"}}>
               <div style={{listStyleType:"circle",display:"flex",gap:"30px",position:"relative",top:"-270vh",fontSize:"2vw"}}>
                 <div>Select Payment Method: </div>

@@ -15,24 +15,24 @@ export default function Orders_List(){
     if (typeof window!=="undefined"){phone_number = localStorage.getItem("phone_number");}
     useEffect(()=>{document.title = "E-Galaxy - Orders-List"},[])
     async function getResponse(){
-        const fetching = await fetch(`https://e-galaxy-server.up.railway.app/api/orders?username=${username}`);
+        const fetching = await fetch(`/api/orders?username=${username}`);
         const response = await fetching.json();
         return response;
     }
     async function getData(){
         const data = await getResponse();
-        console.log("Received Orders from Server: ",data);console.log("Order Data: ",data.order_details[0].order_details.Product_Name);
+        //console.log("Received Orders from Server: ",data);console.log("Order Data: ",data.order_details[0].order_details.Product_Name);
         for (let index=0;index<=data.order_details.length-1;index++){
             if (data.order_details[index].order_details.Username==username){
                 array[0].push(data.order_details[index].order_details.Product_Name);array[1].push(data.order_details[index].order_details.Product_Price);array[2].push(data.order_details[index].order_details.Quantity);array[3].push(data.order_details[index].order_details.Product_Size);array[4].push(data.order_details[index].order_details.Address);array[5].push(data.order_details[index].order_details.Landmark);array[6].push(data.order_details[index].order_details.Order_Number);
             }
         }
-        console.log("Array 0: ",array[0]);console.log("Array 1: ",array[1]);
+        //console.log("Array 0: ",array[0]);console.log("Array 1: ",array[1]);
         setProductName(array[0]);setProductPrice(array[1]);setQuantity(array[2]);setProductSize(array[3]);setAddress(array[4]);setLandmark(array[5]);setOrderNumber(array[6]);
     }
     useEffect(()=>{getData();},[]);
     async function takeMessage(){
-        const fetching = await fetch("https://e-galaxy-server.up.railway.app/api/order_completion");
+        const fetching = await fetch("/api/order_completion");
         const response = await fetching.json();
         return response;
     }
@@ -43,20 +43,21 @@ export default function Orders_List(){
             if ((message.order_details[message.order_details.length-1].Order_Number==order_number[index])||(message.order_details[message.order_details.length-1].Order_Number==design_number[index])){setOrderCompletionMessage(message.order_details[message.order_details.length-1].Order_Number);}
         }
     }
-    getCompletedOrderMessage();console.log("Order Completion Message: ",order_completion_message);
-    console.log("Product Size: ",product_size);console.log("Product Quantity: ",quantity);console.log("Address: ",address);
+    getCompletedOrderMessage();//console.log("Order Completion Message: ",order_completion_message);
+    //console.log("Product Size: ",product_size);console.log("Product Quantity: ",quantity);console.log("Address: ",address);
     async function getResponse2(){
-        const fetching = await fetch("https://e-galaxy-server.up.railway.app/api/design_images");
+        const fetching = await fetch("/api/design_images");
         const response = await fetching.json();
         return response;   
     }
     async function getCustomDesigns(){
         let data = await getResponse2();
-        console.log(data);
+        //console.log(data);
         for (let index=0;index<=data.order_details.length-1;index++){
-            if (data.order_details[index].username==username){designs[0].push(data.order_details[index].product_name);designs[1].push(data.order_details[index].product_price);designs[2].push(data.order_details[index].product_size);designs[3].push(data.order_details[index].address);designs[4].push(data.order_details[index].order_number);designs[5].push(data.order_details[index].design);}
+            if (data.order_details[index].username==username){designs[0].push(data.order_details[index].product_name);designs[1].push('.'+data.order_details[index].product_price);designs[2].push(data.order_details[index].product_size);designs[3].push(data.order_details[index].address);designs[4].push(data.order_details[index].order_number);designs[5].push(data.order_details[index].design);}
         }
         setDesignName(designs[0]);setDesignPrice(designs[1]);setDesignSize(designs[2]);setDesignAddress(designs[3]);setDesignNumber(designs[4]);setDesign(designs[5]);
+        console.log("Design Prices: ",designs[1]);
     }
     if (show_custom_orders==true){getCustomDesigns();}
     function showOrdersList(){
@@ -64,7 +65,7 @@ export default function Orders_List(){
             orders_list.push(<div style={{display:"flex",marginTop:"75px"}}>
             <div style={{marginLeft:"4vw"}}> 
                 <div>Name: {product_name[index]}</div>
-                <div>Price: {product_price[index]}</div>
+                <div>Price: Rs.{product_price[index]}</div>
                 <div>Size: {product_size[index]}</div>
                 <div>Quantity: {quantity[index]}</div>
                 <div>Address: {address[index]}</div>
@@ -87,8 +88,10 @@ export default function Orders_List(){
         for (let index=design_name.length-1;index>=0;index--){
             designs_list.push(<div style={{display:"flex",marginTop:"75px"}}>
             <div style={{marginLeft:"4vw"}}> 
-                <div>Name: {design_name[index]}</div>
-                <div>Price: {design_price[index]}</div>
+                {/*<div>Name: {String(design_name[index]).slice(String(design_name[index]).length-3,)}</div>*/}
+                {
+                    <div>Price: {String(design_price[index]).slice(String(design_price[index]).length-4,String(design_price[index]).length)}</div>
+                }
                 <div>Size: {design_size[index]}</div>
                 <div>Order Number: {design_number[index]}</div>
                 <div>Address: {design_address[index]}</div>
@@ -99,9 +102,8 @@ export default function Orders_List(){
         }
         return designs_list;
     }
-    console.log("Order Completion Message: ",order_completion_message);console.log("Order Number",order_number);console.log("Design Number: ",design_number);
+    //console.log("Order Completion Message: ",order_completion_message);console.log("Order Number",order_number);console.log("Design Number: ",design_number);
     function selectReason(event){
-        console.log("Reasoned");
         for (let index=0;index<=refs.length-1;index++){
             if (refs[index].current){refs[index].current.style.listStyleType = "circle";}
         }
@@ -113,7 +115,7 @@ export default function Orders_List(){
         if ((selected_reason!="Don't Get what I have Ordered"||selected_reason!="There is a Defact in the Parcel")){sendInfo();}
     }
     async function getResponse3(image){
-      const fetching = await fetch("https://e-galaxy-server.up.railway.app/api/return_products",{
+      const fetching = await fetch("/api/return_products",{
         method: "POST",
         headers: {"Content-Type":"application/json"},
         body: JSON.stringify({"data":`${image}`,"username":`${username}`,"phone_number":`${phone_number}`,"address":`${address[request_index]}`,"landmark":`${landmark[request_index]}`,"order_number":`${order_number[request_index]}`,"price":`${product_price[request_index]}`})
@@ -122,9 +124,8 @@ export default function Orders_List(){
       return response;
     }
     async function sendInfo(){
-        console.log("Send the Info: ");
         let data = await getResponse3("/unknown_shirt.png");
-        console.log(data);
+        //console.log(data);
     }
     function showRequest(){
         return(
@@ -177,13 +178,13 @@ export default function Orders_List(){
     }
     function openCamera(){console.log("Open the Camera Here,");}
     async function takeRequest1(){
-        const fetching = await fetch(`https://e-galaxy-server.up.railway.app/api/request1?username=${username}`);
+        const fetching = await fetch(`/api/request1?username=${username}`);
         const response = await fetching.json();
         return response;
     }
     async function getRequest1(){
         let data = await takeRequest1();
-        console.log("Requet Taken: ",data);setRequest(data.request.request);
+        //console.log("Requet Taken: ",data);setRequest(data.request.request);
     }
     getRequest1();
     return (

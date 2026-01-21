@@ -8,7 +8,7 @@ export default function Upload_Pictures(){
   let [data_array1,setDataArray1] = useState([]),[data_array2,setDataArray2] = useState([]),[data_array3,setDataArray3] = useState([]),[data_array4,setDataArray4] = useState([]),[data_array5,setDataArray5] = useState([]);
   let refs = [useRef(null),useRef(null),useRef(null),useRef(null)],[show_button,setShowButton] = useState(false);
   async function sendData(){
-    const fetching = await fetch("https://e-galaxy-server.up.railway.app/api/data",{
+    const fetching = await fetch("/api/data",{
       method: "POST",
       headers: {"Content-Type":"application/json"},
       body: JSON.stringify(

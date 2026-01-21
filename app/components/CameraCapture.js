@@ -51,7 +51,7 @@ export default function CameraCapture({username,phone_number,address,landmark,or
     }
   };
   async function getResponse(image){
-    const fetching = await fetch("https://e-galaxy-server.up.railway.app/api/return_products",{
+    const fetching = await fetch("/api/return_products",{
       method: "POST",
       headers: {"Content-Type":"application/json"},
       body: JSON.stringify({"data":`${image}`,"username":`${username}`,"phone_number":`${phone_number}`,"address":`${address}`,"landmark":`${landmark}`,"order_number":`${order_number}`,"price":`${price}`})

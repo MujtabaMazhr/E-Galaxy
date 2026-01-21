@@ -9,18 +9,23 @@ export default function Designing(){
     let array = [[],[],[]],[display_design,setDisplayDesign] = useState(false),[design_name,setDesignName] = useState("");
     let [show_images,setShowImages] = useState(false),[show_texts,setShowTexts] = useState(false),[show_designs,setShowDesigns] = useState(false),[top_margin,setTopMargin] = useState("-85vh"),[top_margin2,setTopMargin2] = useState(0);
     let [username,setUsername] = useState(""),[image1,setImage1] = useState(""),[show_image1,setShowImage1] = useState(false),[order_number,setOrderNumber] = useState(""),[phone_number,setPhoneNumber] = useState(""),[payment_method,setPaymentMethod] = useState("");
-    if (typeof window !== "undefined"){setUsername(localStorage.getItem("username"));}
-    if (typeof window !== "undefined"){setOrderNumber(localStorage.getItem("order_number"));}
-    if (typeof window !== "undefined"){setPhoneNumber(localStorage.getItem("phone_number"));}
+    useEffect(()=>{
+      if (typeof window !== "undefined"){setUsername(localStorage.getItem("username"));}
+      if (typeof window!="undefined"){
+        setOrderNumber(localStorage.getItem("order_number"));
+        if (order_number==null){setOrderNumber("1");}
+      }
+      if (typeof window !== "undefined"){setPhoneNumber(localStorage.getItem("phone_number"));}
+    },[]);
     let images1_array = [],[images1,setImages1] = useState([]),[positionX,setPositionX] = useState(0),[positionY,setPositionY] = useState(0),[size,setSize] = useState(45),[top_position,setTopPosition] = useState(5);
     let [show_controls,setShowControls] = useState(false),[selected_image1,setSelectedImage1] = useState("Image"),[selected_image2,setSelectedImage2] = useState(""),[selected_image3,setSelectedImage3] = useState(""),[image3,setImage3] = useState(""),[selected_text,setSelectedText] = useState("");
-    let [positionX2,setPositionX2] = useState(40),[positionY2,setPositionY2] = useState(-10),[size2,setSize2] = useState(10),[positionX3,setPositionX3] = useState(-10),[positionY3,setPositionY3] = useState(5),[size3,setSize3] = useState(50),[margin_top1,setMarginTop1] = useState(56),[margin_top2,setMarginTop2] = useState(-50),[variable,setVariable] = useState(0),[margin_top3,setMarginTop3] = useState("-210"),[margin_top4,setMarginTop4] = useState(0);
+    let [positionX2,setPositionX2] = useState(40),[positionY2,setPositionY2] = useState(-30),[size2,setSize2] = useState(10),[positionX3,setPositionX3] = useState(-10),[positionY3,setPositionY3] = useState(5),[size3,setSize3] = useState(50),[margin_top1,setMarginTop1] = useState(56),[margin_top2,setMarginTop2] = useState(-50),[variable,setVariable] = useState(0),[margin_top3,setMarginTop3] = useState("-210"),[margin_top4,setMarginTop4] = useState(0);
     let [fonts,setFonts] = useState([]),[text_position1,setTextPosition1] = useState([0,0,0]),[text_position2,setTextPosition2] = useState(75),[text_position3,setTextPosition3] = useState(1),[text_positionX1,setTextPositionX1] = useState([25,25,25]),[text_positionX2,setTextPositionX2] = useState(37),[text_positionX3,setTextPositionX3] = useState(37),[text_size,setTextSize] = useState([30,30,30]),[selected_color,setSelectedColor] = useState("white"),[display_image3,setDisplayImage3] = useState("");
     let [design,setDesign] = useState(""),[ask_addresses,askAddresses] = useState(false),[landmark,setLandmark] = useState(""),[address,setAddress] = useState(""),[show_button,setShowButton] = useState(false),[show_button2,setShowButton2] = useState(false);
     let input_refs = [useRef(),useRef()],list_refs = [useRef(),useRef(),useRef()],list_refs2 = [useRef(),useRef(),useRef(),useRef(),useRef()];
     useEffect(()=>{document.title = "E-Galaxy - Design Your Clothes"},[])
     async function fetchData(){
-      const fetching = await fetch(`https://e-galaxy-server.up.railway.app/api/designing?username=${username}`);
+      const fetching = await fetch(`/api/designing?username=${username}`);
       const response = await fetching.json();
       return response;
     }
@@ -28,6 +33,7 @@ export default function Designing(){
       let data = await fetchData();
       //console.log("Data Taken from Designing Server: ",data.product_details[0].product_details);
       for (let index=0;index<=data.product_details.length-1;index++){array[0].push(data.product_details[index].product_details[0]);array[1].push(data.product_details[index].product_details[1]);array[2].push(data.product_details[index].product_details[2]);}
+      console.log("Prices Received: ",array[1]);
       setProductName(array[0]);setProductPrice(array[1]);setDesignSizes(array[2]);//setProductSize(array[2]);
     }
     getResponse();//console.log("Product Names: ",product_name);
@@ -44,7 +50,7 @@ export default function Designing(){
     }
     function add_image1(event){
       if (display_design==true){
-        setImages1([event.target.id]);setShowImage1(true);setPositionY2(-50);
+        setImages1([event.target.id]);setShowImage1(true);setPositionY2(-65);
         setMarginTop2(-50-variable);
       }
     }
@@ -69,7 +75,8 @@ export default function Designing(){
     function handleImage2(event){
       console.log(event.target.files[0]);
       const image_url = URL.createObjectURL(event.target.files[0]);
-      console.log("URL: ",image_url);setImage1(image_url);
+      //console.log("URL: ",image_url);
+      setImage1(image_url);
     }
     //<img src="/plus.png" style={{width:"30px",height:"30px"}} onClick={()=>{setPositionY(positionY+1);console.log(positionY);}}></img>
     function showControls(){
@@ -259,31 +266,33 @@ export default function Designing(){
     async function handleDesign(){
       const canvas = await html2canvas(design_ref.current, {useCORS:true,scale:2})
       const data_url = canvas.toDataURL("image/png");
-      console.log("Design URL: ",data_url);
+      //console.log("Design URL: ",data_url);
       const link = document.createElement("a");
       /*link.download = "Design.png";
       link.href = data_url;
       link.click();setDesign(link.href);*/
-      setDesign(data_url);askAddresses(true);
-      setOrderNumber(`${order_number.slice(0,-1)}`+`${Number(order_number[String(order_number).length-1])+1}`)
+      setDesign(data_url);askAddresses(true);setOrderNumber(`${Number(order_number)+1}`);
+      console.log(order_number);
       /*if (Number(order_number[String(order_number).length-1])>=9){
         setOrderNumber(`${order_number.slice(0,order_number.length-1)}`+`${0}`);
       }*/
-     window.scrollY({top:"500px",behavior:"smooth"})
+     window.scrollY({top:"500px",behavior:"smooth"});
+     if (typeof window != "undefined"){localStorage.setItem("order_number",order_number);}
     }
     async function getDesignResponse(){
-      let fetching = await fetch("https://e-galaxy-server.up.railway.app/api/design_images",{
+      let fetching = await fetch("/api/design_images",{
         method: "POST",
         headers: {"Content-Type":"application/json"},
-        body: JSON.stringify({"product_name":`${product_name}`,"product_price":`${product_price}`,"product_size":`${product_size}`,"address":`${input_refs[0].current.value}`,"landmark":`${input_refs[1].current.value}`,"username":`${username}`,"design":`${design}`,"phone_number":`${phone_number}`,"payment_method":`${payment_method}`,"order_number":`${order_number}`})
+        body: JSON.stringify({"product_name":`${product_name}`,"product_price":`${product_price}`,"product_size":`${product_size}`,"address":`${input_refs[0].current.value}`,"landmark":`${input_refs[1].current.value}`,"username":`${username}`,"design":`${design}`,"phone_number":`${phone_number}`,"payment_method":`${payment_method}`,"order_number":`${username.slice(0,3)}${order_number}`})
       })
       let response = await fetching.json();
       return response;
     }
     async function sendDesignToServer(event){
+      event.target.textContent = "Placing Order"
       if (event.target.textContent!="Order Placed"){
           const data = await getDesignResponse();
-          console.log(data);
+          console.log("Data: ",data);
           event.target.textContent = "Order Placed";
       }
     }
@@ -304,23 +313,24 @@ export default function Designing(){
     }
     function selectSize(event){
       for (let index=0;index<=list_refs2.length-1;index++){
-        console.log("Ref Current Style: ",list_refs2[index].current);
+        //console.log("Ref Current Style: ",list_refs2[index].current);
         if (list_refs2[index].current){list_refs2[index].current.style.listStyleType = "circle";}
+        if (typeof window != "undefined"){localStorage.setItem("order_number",order_number);}
       }
+      setOrderNumber(`${Number(order_number)+1}`);console.log(order_number);
       event.target.style.listStyleType = "disc";
-      setProductSize(event.target.textContent);console.log(event.target.textContent);
-      console.log("Size Should get Selected..");
+      setProductSize(event.target.textContent);//console.log(event.target.textContent);
+      //console.log("Size Should get Selected..");
     }
     function showSizes(){
       let list = [];
-      if (design_sizes[0][0].includes("2")){list.push(<li ref={list_refs2[0]} onClick={selectSize}>XXL</li>);}
-      if (design_sizes[0][0].includes("1")){list.push(<li ref={list_refs2[1]} onClick={selectSize}>XL</li>);}
+      if (design_sizes[0][0].includes("2X")){list.push(<li ref={list_refs2[0]} onClick={selectSize}>XXL</li>);}
+      if (design_sizes[0][0].includes("1X")){list.push(<li ref={list_refs2[1]} onClick={selectSize}>XL</li>);}
       if (design_sizes[0][0].includes("Large")){list.push(<li ref={list_refs2[2]} onClick={selectSize}>L</li>);}
       if (design_sizes[0][0].includes("Medium")){list.push(<li ref={list_refs2[3]} onClick={selectSize}>M</li>);}
       if (design_sizes[0][0].includes("Small")){list.push(<li ref={list_refs2[4]} onClick={selectSize}>S</li>);}
       return list;
     }
-    if (typeof window !== "undefined"){localStorage.setItem("order_number",order_number);}
     return(
         <>
          <div ref={design_ref}>
@@ -331,7 +341,7 @@ export default function Designing(){
               <h1 style={{fontWeight:"1",marginLeft:"15px",marginTop:"15px"}}>E-Galaxy</h1>
             </div>
             }
-            {show_image1==true&&<div onClick={()=>{window.scrollTo({top:250,behavior:"smooth"});}}><div style={{display:"flex",alignItems:"center",justifyContent:"center",backgroundColor:"rgba(2, 2, 54, 1)",borderRadius:"11px",width:"100px",height:"39px",position:"relative",left:"69vw",top:"-20px",cursor:"pointer"}} onClick={handleDesign}><div>Order Now</div></div></div>}
+            {(show_image1==true||image1!="")&&<div onClick={()=>{window.scrollTo({top:250,behavior:"smooth"});}}><div style={{display:"flex",alignItems:"center",justifyContent:"center",backgroundColor:"rgba(2, 2, 54, 1)",borderRadius:"11px",width:"100px",height:"39px",position:"relative",left:"69vw",top:"-20px",cursor:"pointer"}} onClick={handleDesign}><div>Order Now</div></div></div>}
             {show_designs==true&&<div style={{position:'relative',top:`-500px`,marginTop:"190px",animation:"texts_animation 1800ms ease-out 0s 1 alternate forwards",opacity:".2"}}>
                 <div style={{width:"100vw",height:"35vh",background:"transparent",borderRadius:"13px",position:"relative",top:`0px`,display:"flex",flexWrap:"wrap",gap:"10px"}}>
                   <div style={{marginLeft:"-10vw",display:"flex",flexWrap:"wrap",gap:"20px"}}>{showDesigns()}</div>
@@ -414,6 +424,13 @@ export default function Designing(){
             </div>
          </>
          }
+         {<div style={{position:"relative",top:"-200px"}}>
+            <div style={{width:"80vw",marginTop:"20px",fontFamily:'"Saira",sans-serif',fontWeight:"1"}}>Click the Uploaded or Displayed Image and Click on plus, minus icons to Take them to the Shirt.</div>
+            <div style={{width:"80vw",marginTop:"20px",fontFamily:'"Saira",sans-serif',fontWeight:"1",display:"flex",gap:"20px"}}>
+              <div>Don't Know How to display Designs on Shirt, </div>
+              <Link href="/tutorial.mp4" style={{backgroundColor:"rgb(2,2,54)",borderRadius:"18px",width:"120px",height:"33%",display:"flex",justifyContent:"center",alignItems:"center"}}>Watch Tutorial</Link>
+            </div>
+         </div>}
         </>
     )
 }

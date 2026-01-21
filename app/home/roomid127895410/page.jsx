@@ -6,18 +6,22 @@ import "./page.css"
 
 export default function Room6(){
     let [showBot,setshowBot] = useState(false),[product_name,setProductName] = useState([]),[product_price,setProductPrice] = useState([]),[product_size,setProductSize] = useState([]),[order_number,setOrderNumber] = useState("");
-    useEffect(()=>{if (typeof window !== "undefined"){setOrderNumber(localStorage.getItem("order_number"));}},[])
+    //useEffect(()=>{if (typeof window !== "undefined"){setOrderNumber(localStorage.getItem("order_number"));}},[])
     let [show_product_info,showProductInfo] = useState(false),[product_id,setProductId] = useState(""),[reverse_animation,setReverseAnimation] = useState("product_info_animation 1.5s ease-out 0s 1 alternate forwards"),[shirt_reverse_animation,setShirtReverseAnimation] = useState("");
-    let product_names = [],cart_products = [[],[],[]],[username,setUserName] = useState(""),[phone_number,setPhoneNumber] = useState(""),[discount_offer,setDiscountOffer] = useState(0);
-    useEffect(()=>{if (typeof window !== "undefined"){setPhoneNumber(localStorage.getItem("phone_number"));}},[])
-    let [show_offer_board,showOfferBoard] = useState(false),[get_offer,setGetOffer] = useState(false),[offer,setOffer] = useState(""),[deal_completed,setDealCompleted] = useState(false),[show_final_deal,setShowFinalDeal] = useState(false);
-    let [bot_opacity,setBotOpacity] = useState(1),tokens_array = [],[tokens,setTokens] = useState([]);
-    let [show_filtered_orders,setFilteredOrders] = useState(false),prompt_ref = useRef(null),[show_warning,showWarning] = useState(false),[top_position,setTopPosition] = useState("0px");
+    let product_names = [],cart_products = [[],[],[]],[username,setUserName] = useState(""),[phone_number,setPhoneNumber] = useState(""),[discount_offer,setDiscountOffer] = useState(0),[show_discount_code,showDiscountCode] = useState(true),[code_accurated,setCodeAccurated] = useState(false);
+    useEffect(()=>{if (typeof window !== "undefined"){setPhoneNumber(localStorage.getItem("phone_number"));setUserName(localStorage.getItem("username"))}},[])
+    let [show_offer_board,showOfferBoard] = useState(false),[get_offer,setGetOffer] = useState(false),[offer,setOffer] = useState(""),[deal_completed,setDealCompleted] = useState(false),[show_final_deal,setShowFinalDeal] = useState(false),[show_enter_button,showEnterButton] = useState(false);
+    let [bot_opacity,setBotOpacity] = useState(1),tokens_array = [],[tokens,setTokens] = useState([]),discount_ref = useRef();
+    let [show_filtered_orders,setFilteredOrders] = useState(false),prompt_ref = useRef(null),[show_warning,showWarning] = useState(false),[top_position,setTopPosition] = useState("0px"),[discount_code,setDiscountCode] = useState(""),[show_discounted_products,showDiscountedProducts] = useState(false);
     useEffect(()=>{setDealCompleted(false)},[]);
+    useEffect(()=>{
+      if (discount_ref.current){discount_ref.current.value = "";}
+      setDiscountCode("");
+    },[]);
     useEffect(()=>{document.title = "E-Galaxy - Shirts"},[])
-    if ((username!=null&&phone_number!=null)&&(username!=""&&phone_number!="")){
-      if (order_number==null){setOrderNumber(`${username.slice(0,3)}`+`${phone_number.slice(phone_number.length-5,phone_number.length-1)}`)}
-    }
+    /*if ((username!=null&&phone_number!=null)&&(username!=""&&phone_number!="")){
+      setOrderNumber()
+    }*/
     async function getData(){
       let data = await getResponse();
       //console.log("Received from Server: ",data.message);
@@ -33,17 +37,11 @@ export default function Room6(){
       if (show_product_info==false){setshowBot(true);setBotOpacity(0);setTopPosition("-120px")}
     }
     function callback1_2(){setshowBot(false);setBotOpacity(1);setFilteredOrders(false);setTopPosition("0px");}
-    console.log("Tokens: ",tokens);
     function filteredOrders(){
       let images = [];
-      console.log("Filtered Images: ",show_filtered_orders);
-      console.log(tokens.length);
       if (prompt_ref.current){
         for (let index=0;index<=tokens.length-1;index++){
-          console.log("INdex itself: ",index);
-          console.log("Tokens with Index: ",tokens[index][0]);
           if ((tokens[index][0].includes(prompt_ref.current.value))){
-            console.log("Condition Satisfied.");
             images.push(
               <img src={`/${product_name[index]}.png`} className="Shirts" onError={handleError} onClick={displayShirtInfo} id={`Shirt${index}`} onMouseEnter={animateShirt} onMouseLeave={reverseAnimateShirt}></img>,
               <div className="Prices">Rs. {product_price[index]}</div>,
@@ -68,7 +66,6 @@ export default function Room6(){
                   </div>
                 )
         }
-        console.log("Images: ",images)
         return images; 
       }
     }
@@ -78,7 +75,7 @@ export default function Room6(){
               Don't Want to Search? Ask AI Bot to Find Product
           </div>,
           <div style={{backgroundColor:"rgb(14,14,14)",width:"30vw",height:"20vh",display:"flex",justifyContent:"center",alignItems:"end",borderRadius:"10px",marginLeft:"4%",position:"fixed"}}>
-            <input placeholder="Enter Your Desire." style={{backgroundColor:"rgb(25,25,25)",width:"90%",height:"45%",borderRadius:"17px",border:"1px solid black",marginBottom:"13px",fontSize:"x-small",fontFamily:`"Saira",sans-serif`,fontWeight:"1"}} ref={prompt_ref} onKeyDown={(event)=>{if (event.key=="Enter"){setFilteredOrders(true);console.log(prompt_ref.current.value)}}} onChange={(event)=>{setFilteredOrders(false);}}></input>
+            <input placeholder="Enter Your Desire." style={{backgroundColor:"rgb(25,25,25)",width:"90%",height:"45%",borderRadius:"17px",border:"1px solid black",marginBottom:"13px",fontSize:"x-small",fontFamily:`"Saira",sans-serif`,fontWeight:"1"}} ref={prompt_ref} onKeyDown={(event)=>{if (event.key=="Enter"){setFilteredOrders(true);}}} onChange={(event)=>{setFilteredOrders(false);}}></input>
           </div>,
           <div><img src={`/close_icon.png`} style={{width:"2vh",height:"2vh",marginLeft:"33%",position:"fixed"}} onClick={callback1_2}></img></div>,
           <div><img src="/send_icon.png" style={{width:"2.5vh",height:"2.5vh",marginLeft:"35%",position:"fixed",marginTop:"120px"}} onClick={()=>{setFilteredOrders(true);}}></img></div>
@@ -87,7 +84,7 @@ export default function Room6(){
     }
     /*Don't Change the Code.*/
     async function getResponse(){
-      let fetching = await fetch("https://e-galaxy-server.up.railway.app/api/data");
+      let fetching = await fetch("/api/data");
       let response = await fetching.json();
       return response;
     }
@@ -96,13 +93,13 @@ export default function Room6(){
       /*name duration timing-function delay iteration-count direction fill-mode;*/
       //event.target.style.animation = "shirt_animation 600ms ease-out 0s 1 alternate forwards"
       if ((username!=""&&username!=null)){
-        showProductInfo(true);console.log("Event ID: ",event.target.id);
+        showProductInfo(true);
         setProductId(event.target.id[event.target.id.length-1]);setReverseAnimation("product_info_animation 1.5s ease-out 0s 1 alternate forwards");
       }
       else{showWarning(true);}
     }
     async function sendCartData(data){
-      const fetching = await fetch("https://e-galaxy-server.up.railway.app/api/cart",{
+      const fetching = await fetch("/api/cart",{
         method: "POST",
         headers: {"Content-Type":"application/json"},
         body: JSON.stringify({"products_to_cart":{data0:data[0],data1:data[1],data2:data[2]},"username":`${username}`})
@@ -112,12 +109,12 @@ export default function Room6(){
     }
     async function carttheProduct(data){
       let cart_data = await sendCartData(data);
-      console.log("Cart Data: ",cart_data);console.log("Cart 2: ",data[2]);
+      console.log("Cart Data: ",cart_data);console.log("Cart 0: ",data[0]);
     }
     async function saveCartProducts(event){
       cart_products[0].push(product_name[product_id]);cart_products[1].push(product_price[product_id]);cart_products[2].push(product_size[product_id]);
-      carttheProduct(cart_products);console.log("Data should Be Sent to the Cart.");
-      setTimeout(()=>{window.location.href = "/cart";},1000);
+      carttheProduct(cart_products);console.log("Cart Product Array: ",cart_products);
+      //setTimeout(()=>{window.location.href = "/cart";},5000);
     }
     async function fetchOffer(){
         const fetching = await fetch("https://e-galaxy-server.up.railway.app/api/get_discount");
@@ -178,21 +175,21 @@ export default function Room6(){
     function discolorButton3(event){event.target.style.backgroundColor = "rgba(2, 2, 54, 1)"}
     function returnSizes(){
       let list = [];
-      if (String(product_size[product_id]).includes("2")){list.push("XXL, ");}
-      if (String(product_size[product_id]).includes("1")){list.push("XL, ");}
-      if (String(product_size[product_id]).includes("L")){list.push("L, ");}
-      if (String(product_size[product_id]).includes("M")){list.push("M, ");}
-      if (String(product_size[product_id]).includes("S")){list.push("S");}
+      if (String(product_size[product_id]).includes("2X")){list.push("XXL, ");}
+      if (String(product_size[product_id]).includes("1X")){list.push("XL, ");}
+      if (String(product_size[product_id]).includes("Large")){list.push("L, ");}
+      if (String(product_size[product_id]).includes("Medium")){list.push("M, ");}
+      if (String(product_size[product_id]).includes("Small")){list.push("S");}
       return list;
     }
     function displayProductInfo(){
       const info = <div style={{marginLeft:"-35px",fontSize:"x-large",marginTop:"-55px",opacity:"0",animation:reverse_animation,backgroundColor:"",width:"40vw",position:"relative",top:`${top_position}`}}>
         <img src="/close_icon.png" style={{width:"2vh",height:"2vh"}} onClick={doReverseAnimation}></img>
-        <div>{product_names[product_id]}</div>
+        <div>{product_name[product_id]}</div>
         <div>Price: Rs. {product_price[product_id]}</div>
         <div>Sizes: {returnSizes()}</div>
         <div className="Interaction_Buttons" style={{display:"flex",gap:"3px",marginLeft:"0px",marginTop:"7px"}}>
-          <div id="Buy" style={{width:"13vh",height:"5vh",backgroundColor:"rgba(2, 2, 54, 1)",borderRadius:"25px",border:"none",display:"flex",justifyContent:"center",alignItems:"center",fontSize:"xx-small"}} onMouseEnter={colorButton1} onMouseLeave={discolorButton1}><Link href={{pathname:"/buy",query:{name:`${product_name[product_id]}`,price:`${product_price[product_id]}`,size:`${product_size[product_id][0]}`,"username":`${username}`,"phone_number":`${phone_number}`,"order_number":`${order_number}`}}}>Buy Now</Link></div>
+          <div id="Buy" style={{width:"13vh",height:"5vh",backgroundColor:"rgba(2, 2, 54, 1)",borderRadius:"25px",border:"none",display:"flex",justifyContent:"center",alignItems:"center",fontSize:"xx-small"}} onMouseEnter={colorButton1} onMouseLeave={discolorButton1}><Link href={{pathname:"/buy",query:{name:`${product_name[product_id]}`,price:`${product_price[product_id]}`,size:`${product_size[product_id][0]}`,"username":`${username}`,"phone_number":`${phone_number}`}}}>Buy Now</Link></div>
           {/*<div id="Try" style={{width:"13vh",height:"5vh",backgroundColor:"rgba(2, 2, 54, 1)",borderRadius:"25px",border:"none",display:"flex",justifyContent:"center",alignItems:"center",fontSize:"xx-small"}} onMouseEnter={colorButton2} onMouseLeave={discolorButton2}><Link href={{pathname:"/product-buyers",query:{name:`${product_name[product_id]}`,price:`${product_price[product_id]}`,size:`${product_size[product_id]}`,username:`${username}`,"order_number":`${order_number}`}}}>Buyers</Link></div>*/}
           <div id="Cart" style={{width:"13vh",height:"5vh",backgroundColor:"rgba(2, 2, 54, 1)",borderRadius:"25px",border:"none",display:"flex",justifyContent:"center",alignItems:"center",fontSize:"xx-small"}} onMouseEnter={colorButton3} onMouseLeave={discolorButton3} onClick={saveCartProducts}>Cart it</div>
           {/*<div id="Get Discount" style={{fontSize:"xx-small",width:"13vh",height:"5vh",backgroundColor:"rgba(2, 2, 54, 1)",borderRadius:"25px",border:"none",display:"flex",justifyContent:"center",alignItems:"center"}} onMouseEnter={colorButton3} onMouseLeave={discolorButton3} onClick={getDiscount}>Get Discount</div>*/}
@@ -204,7 +201,7 @@ export default function Room6(){
       error.target.style.display = "none"
     }
     async function getResponse3(index){
-      const fetching = await fetch("https://e-galaxy-server.up.railway.app/api/designing",{
+      const fetching = await fetch("/api/designing",{
         method: "POST",
         headers: {"Content-Type":"application/json"},
         body: JSON.stringify({"product_details":[product_name[index],product_price[index],product_size[index]],"username":`${username}`})
@@ -213,9 +210,10 @@ export default function Room6(){
       return response;
     }
     async function switchtoDesigning(event){
-      let data = await getResponse3(event.target.id);
-      console.log("Data from Designing Feature Server: ",data);
-      window.location.href = "/designing"
+      if (username!=""&&username!=null){
+        let data = await getResponse3(event.target.id);
+        window.location.href = "/designing"
+      }
     }
     function showImages(){
       let images = [];
@@ -231,11 +229,9 @@ export default function Room6(){
       return images;
     }
     function doReverseAnimation(){
-      setReverseAnimation("reverse_animation 600ms ease-out 0s 1 alternate forwards");console.log(reverse_animation);showProductInfo(false);
+      setReverseAnimation("reverse_animation 600ms ease-out 0s 1 alternate forwards");showProductInfo(false);
     }
-    function setValue(event){
-      setDiscountOffer(event.target.value);console.log("Value");
-    }
+    function setValue(event){setDiscountOffer(event.target.value);}
     async function handleInputKey(event){console.log("Key: ",event.key);}
     function vanishBoard(){showOfferBoard(false);console.log(show_offer_board);setDealCompleted(false);setOffer("");setDiscountOffer("");}
     // <div id="Cart" style={{width:"11vh",height:"7vh",backgroundColor:"rgba(2, 2, 54, 1)",borderRadius:"25px",border:"none",display:"flex",justifyContent:"center",alignItems:"center"}} onMouseEnter={colorButton3} onMouseLeave={discolorButton3}><Link href={{pathname:"/cart",query:{name:`${product_name[product_id]}`,price:`${product_price[product_id]}`,size:`${product_size[product_id]}`}}}>Cart it</Link></div>
@@ -250,22 +246,55 @@ export default function Room6(){
         </div>
       </div>}
     }
+    function discountedProducts(){
+      let images = [];
+      if (discount_code.includes("doc3qx")){
+        //setCodeAccurated(true);
+        for (let index=0;index<=tokens.length-1;index++){
+          if (index%2==0){
+            images.push(
+              <img src={`/${product_name[index]}.png`} className="Shirts" onError={handleError} onClick={displayShirtInfo} id={`Shirt${index}`} onMouseEnter={animateShirt} onMouseLeave={reverseAnimateShirt}></img>,
+              <div style={{position:"relative",width:"150px",fontSize:"smaller",height:"120px"}}>Rs. {product_price[index]+800} {"↓ -"} Rs. {product_price[index]}</div>,
+              <div style={{marginTop:"120px"}}>
+                <div style={{width:"90px",height:"38px",backgroundColor:"rgba(2, 2, 54, 1)",cursor:"default",display:"flex",justifyContent:"center",fontSize:"medium",alignItems:"center",borderRadius:"11px",marginLeft:"21px"}} onMouseEnter={colorButton2} onMouseLeave={discolorButton2} onClick={switchtoDesigning} id={`${index}`}>Design it</div>
+              </div>
+            );
+          }
+        }
+      }
+      if (discount_code.includes("poc5mn")){
+        //setCodeAccurated(true);
+        for (let index=0;index<=tokens.length-1;index++){
+          if (index%2!=0){
+            images.push(
+              <img src={`/${product_name[index]}.png`} className="Shirts" onError={handleError} onClick={displayShirtInfo} id={`Shirt${index}`} onMouseEnter={animateShirt} onMouseLeave={reverseAnimateShirt}></img>,
+              <div style={{position:"relative",width:"150px",fontSize:"smaller",height:"120px"}}>Rs. {product_price[index]+800} {"↓ -"} Rs. {product_price[index]}</div>,
+              <div style={{marginTop:"120px"}}>
+                <div style={{width:"90px",height:"38px",backgroundColor:"rgba(2, 2, 54, 1)",cursor:"default",display:"flex",justifyContent:"center",fontSize:"medium",alignItems:"center",borderRadius:"11px",marginLeft:"21px"}} onMouseEnter={colorButton2} onMouseLeave={discolorButton2} onClick={switchtoDesigning} id={`${index}`}>Design it</div>
+              </div>
+            );
+          }
+        }
+      }
+      return images;
+    }
     useEffect(()=>{showWarning(false);},[])
     console.log("Show Orders: ",show_filtered_orders);
-    useEffect(()=>{if (typeof window !== "undefined"){localStorage.setItem("order_number",order_number);}},[]);
+    //useEffect(()=>{if (typeof window !== "undefined"){localStorage.setItem("order_number",order_number);}},[]);
     return(
         <>
           <div style={{width:"100vw",height:"100vh",overflow:"hidden"}}>
             <video src="/Room6.mp4" autoPlay muted playsInline loop className="Room6_Video" style={{height:"150vh"}}></video>
           </div>
-          <div className="Content" style={{overflowY:"hidden"}} onClick={(e)=>{console.log(order_number)}}>
+          <div className="Content" style={{overflowY:"hidden"}}>
             <div className="Logo" style={{display:"flex",marginLeft:"2vw",marginTop:"9vh",gap:"-10px"}}>
               <img src="/galaxia_logo.png" width={"62px"} height={"62px"} style={{marginTop:"5px",borderRadius:"50px"}}></img>
               <h1 style={{fontWeight:"1",marginLeft:"15px",marginTop:"15px"}}>E-Galaxy</h1>
             </div>
             <div className="Product_Image">
-              {show_filtered_orders==false&&showImages()}
-              {show_filtered_orders==true&&filteredOrders()}
+              {(show_filtered_orders==false&&show_discounted_products==false)&&showImages()}
+              {(show_filtered_orders==true&&show_discounted_products==false)&&filteredOrders()}
+              {(show_discounted_products==true)&&discountedProducts()}
             </div>
             <div className="Product_Information">
               {show_product_info==true&&displayProductInfo()}
@@ -282,6 +311,37 @@ export default function Room6(){
                 />
               </div>
               {showBot==true?showBotDesc():""}
+              {show_discount_code==true&&
+              <div style={{display:"flex",justifyContent:"center",position:"relative",top:"21vh",marginTop:"70px"}}>
+                <img src="/close_icon.png" style={{width:"2vh",position:"relative",top:"-20px",height:"2vh"}} onClick={()=>{showDiscountCode(false);showEnterButton(false);showDiscountedProducts(false);setCodeAccurated(false);}}></img>
+                <div style={{backgroundColor:"rgb(15,15,15)",marginLeft:"15px",boxShadow:"0px 0px 6px 2px rgb(255,255,255)",width:"143px",height:"80px",borderRadius:"19px",display:"flex",justifyContent:"center",alignItems:"center"}}><input style={{backgroundColor:"rgb(35,35,35)",border:"none",borderRadius:"19px",width:"86%",height:"70%",fontFamily:`"Saira",sans-serif`,fontWeight:"1"}} className="discount_input" onChange={()=>{setValue("");}} placeholder="Enter Discount Code:" ref={discount_ref} onKeyDown={(event)=>{
+                  let array = [];
+                  showEnterButton(true);setDiscountCode(event.target.value);
+                  console.log("Value:",event.key);
+                  if (event.key=="Enter"){
+                    if (discount_code.includes("doc3qx")||discount_code.includes("poc5mn")){
+                      //product_price[product_price.length-1]
+                      if (product_price[0]>1398){
+                        for (let index=0;index<=tokens.length-1;index++){array.push(product_price[index]-800);}
+                        setProductPrice(array);console.log("Product Prices: ",product_price);
+                      }
+                    }
+                    showDiscountedProducts(true);console.log("Condition Satisfied.",show_discounted_products);
+                  }
+                }}></input></div>
+                {show_enter_button==true&&<div><img src="/send_icon.png" style={{width:"2.5vh",height:"2.5vh",position:"relative",left:"20px",top:"30px"}} onClick={()=>{
+                  let array = [];
+                  if (discount_code.includes("doc3qx")||discount_code.includes("poc5mn")){
+                    //product_price[product_price.length-1]
+                    if (product_price[0]>1398){
+                      for (let index=0;index<=tokens.length-1;index++){array.push(product_price[index]-800);}
+                      setProductPrice(array);console.log("Product Prices: ",product_price);
+                    }
+                  }
+                  showDiscountedProducts(true);
+                }}></img></div>}
+              </div>
+              }
             </div>
             <div>
               {show_offer_board==true&&<img src={"/close_icon.png"} style={{width:"2vh",height:"2vh",marginLeft:"5px",position:"relative",top:"-100px",zIndex:"150"}} onClick={vanishBoard}></img>}

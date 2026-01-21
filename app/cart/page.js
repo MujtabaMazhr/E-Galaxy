@@ -8,27 +8,32 @@ export default function Cart(){
     let username = "";
     if (typeof window !== "undefined"){username = localStorage.getItem("username");}
     useEffect(()=>{document.title = "E-Galaxy - Cart"},[])
-    async function getResponse(){
-        const fetching = await fetch("https://e-galaxy-server.up.railway.app/api/cart",{
+    /*async function getResponse(){
+        const fetching = await fetch("/api/cart",{
             method: "POST",
             headers: {"Content-Type":"application/json"},
             body: JSON.stringify({profile_name:`${username}`})
         });
         const response = await fetching.json();
         return response;
-    }
+    }*/
+   async function getResponse(){
+    const fetching = await fetch(`/api/cart?profile_name=${username}`);
+    const response = await fetching.json();
+    return response;
+   }
     async function getData(){
         let data = await getResponse();
-        //console.log("Received Cart Data from Server: ",data);
-        //console.log(data.order_details[0].products_to_cart)
-        if (data.order_details){
-            for (let index=0;index<=data.order_details.length-1;index++){
-                //console.log("Condition Satisfied.");
-                carts_array.push(data.order_details[index].products_to_cart);usernames.push(data.order_details[index].username);
-            }
-            setCartProducts(carts_array);console.log("Carts Array: ",carts_array);setProfileNames(usernames)
+        console.log("Received Cart Data from Server: ",data);
+        for (let index=0;index<=data.length-1;index++){
+            //console.log("Condition Satisfied.");
+            carts_array.push(data[index].order_details.products_to_cart);
+            console.log("Array; ",carts_array);
         }
-        console.log("Carts Products SIzes: ",cart_products[0].data2[0]);
+        setCartProducts(carts_array);//setProfileNames(usernames);
+        //console.log("Carts Array: ",carts_array);
+        //console.log("Carts Products SIzes: ",cart_products[0].data2[0]);
+        console.log(data);
     }
     if (username!=null){getData();}
     function colorButton1(event){event.target.style.backgroundColor = "rgb(120,120,255)"}
@@ -36,15 +41,17 @@ export default function Cart(){
       event.target.textContent = "Buy Now"
       event.target.style.backgroundColor = "rgba(2, 2, 54, 1)"
     }
-    function returnSizes(){
+    /*function returnSizes(){
       let list = [];
-      if (String(cart_products[index].data2[0]).includes("2")){list.push("XXL, ");}
-      if (String(cart_products[index].data2[0]).includes("1")){list.push("XL, ");}
-      if (String(cart_products[index].data2[0]).includes("L")){list.push("L, ");}
-      if (String(cart_products[index].data2[0]).includes("M")){list.push("M, ");}
-      if (String(cart_products[index].data2[0]).includes("S")){list.push("S");}
+      for (let index=0;index<=cart_products.length-1;index++){
+        if (String(cart_products[index].data2[0]).includes("2X")){list.push("XXL, ");}
+        if (String(cart_products[index].data2[0]).includes("1X")){list.push("XL, ");}
+        if (String(cart_products[index].data2[0]).includes("Large")){list.push("L, ");}
+        if (String(cart_products[index].data2[0]).includes("Medium")){list.push("M, ");}
+        if (String(cart_products[index].data2[0]).includes("Small")){list.push("S");}
+      }
       return list;
-    }
+    }*/
     function displayCart(){
         let products = [];
         for (let index=0;index<=cart_products.length-1;index++){
@@ -54,7 +61,6 @@ export default function Cart(){
                 <div>
                     <div>Product Name: {cart_products[index].data0[0]}</div>
                     <div>Product Price: {cart_products[index].data1[0]}</div>
-                    {/*<div>Product Size: {cart_products[index].data2[0]}</div>*/}
                 </div>
                 <div id="Buy" style={{width:"13vh",height:"5vh",backgroundColor:"rgba(2, 2, 54, 1)",borderRadius:"25px",border:"none",display:"flex",justifyContent:"center",alignItems:"center",marginLeft:"45px",marginTop:"20px"}} onMouseEnter={colorButton1} onMouseLeave={discolorButton1}><Link href={{pathname:"/buy",query:{name:`${cart_products[index].data0[0]}`,price:`${cart_products[index].data1[0]}`,size:`${cart_products[index].data2[0]}`}}}>Buy Now</Link></div>
             </div>

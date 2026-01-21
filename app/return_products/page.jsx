@@ -7,23 +7,23 @@ export default function Return_Products(){
     let [design,setDesign] = useState(""),array = [],[usernames,setUsernames] = useState([]),[phone_numbers,setPhoneNumbers] = useState([]),[addresses,setAddresses] = useState([]),[landmarks,setLandmarks] = useState([]),[order_numbers,setOrderNumbers] = useState([]),[prices,setPrices] = useState([]);
     let info_arrays = [[],[],[],[],[],[]];
     async function getResponse(){
-        const fetching = await fetch("https://e-galaxy-server.up.railway.app/api/return_products");
+        const fetching = await fetch("/api/return_products");
         const response = await fetching.json();
         return response;
     }
     async function getData(){
         let data = await getResponse();
-        console.log("Data: ",data);
+        //console.log("Data: ",data);
         for (let index=0;index<=data.data.length-1;index++){
             array.push(data.data[index].data);info_arrays[0].push(data.data[index].username);info_arrays[1].push(data.data[index].phone_number);info_arrays[2].push(data.data[index].address);info_arrays[3].push(data.data[index].order_number);info_arrays[4].push(data.data[index].landmark);info_arrays[5].push(data.data[index].price);
-            console.log(data.data[index].address);
+            //console.log(data.data[index].address);
         }
         setDesign(array);setUsernames(info_arrays[0]);setPhoneNumbers(info_arrays[1]);setAddresses(info_arrays[2]);setLandmarks(info_arrays[2]);setOrderNumbers(info_arrays[3]);setLandmarks(info_arrays[4]);setPrices(info_arrays[5]);
-        console.log(addresses);console.log("Length: ",array.length);
+        //console.log(addresses);console.log("Length: ",array.length);
     }
     getData();
     async function takeResponse(message,index){
-        const fetching = await fetch("https://e-galaxy-server.up.railway.app/api/request1",{
+        const fetching = await fetch("/api/request1",{
             method: "POST",
             headers: {"Content-Type":"application/json"},
             body: JSON.stringify({request:`${message}`,order_number:`${order_numbers[index]}`,username:`${usernames[index]}`})

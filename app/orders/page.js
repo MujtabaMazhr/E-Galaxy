@@ -5,7 +5,7 @@ import "./page.css"
 export default function Orders(){
     let [orders_length,setOrdersLength] = useState(0),[orders,setOrders] = useState([]),[order_conditions,setOrderConditions] = useState([]);
     let order_conditions_array = [],input_refs = [useRef()],[orders_count,setOrdersCount] = useState("");
-    if (typeof window !== "undefined"){setOrdersCount(JSON.parse(localStorage.getItem("count")));}
+    useEffect(()=>{if (typeof window !== "undefined"){setOrdersCount(JSON.parse(localStorage.getItem("count")));}},[]);
     let order_sent = [],[server_discount_offer,setServerDiscountOffer] = useState("1"),[offer,setOffer] = useState("");
     let button_ref = [],[username,setUserName] = useState("a"),[flex_margin,setFlexMargin] = useState("0px"),[message,setMessage] = useState("");
     let [delivery_man,setDeliveryMan] = useState("");
@@ -19,7 +19,7 @@ export default function Orders(){
     }
     //let [address,setAddress] = useState(),[landmark,setLandmark] = useState(),[name,setName] = useState(),[sizes_variable,setSizesVariable] = useState(),[quantity,setQuantity] = useState();
     async function fetchData(){
-        const fetching = await fetch(`https://e-galaxy-server.up.railway.app/api/orders?message=${"server"}`);
+        const fetching = await fetch(`/api/orders?message=${"server"}`);
         const response = await fetching.json();
         return response;
     }
@@ -135,6 +135,7 @@ export default function Orders(){
                     <div style={{marginLeft:"65px"}}>Username: {orders[index].order_details.Username}</div>
                     <div style={{marginLeft:"65px"}}>Phone Number: {orders[index].order_details.Phone_Number}</div>
                     <div style={{marginLeft:"65px"}}>Order Number: {orders[index].order_details.Order_Number}</div>
+                    <div style={{marginLeft:"65px"}}>Size: {orders[index].order_details.Product_Size}</div>
                     <div style={{marginLeft:"65px"}}>Address: {orders[index].order_details.Address}</div>
                     <div style={{marginLeft:"65px"}}>Total: Rs. {Number(orders[index].order_details.Product_Price)*Number(orders[index].order_details.Quantity)}</div>
                     <div style={{marginLeft:"65px"}}>Payment Method: {orders[index].order_details.Payment_Method}</div>

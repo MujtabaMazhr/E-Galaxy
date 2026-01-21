@@ -16,18 +16,23 @@ export default function ProductBuyers(){
       let price = search_parameters.get("price");
       let size = search_parameters.get("size");
       let phone_number = search_parameters.get("phone_number");*/
-      setName(search_parameters.get("name"));setPrice(search_parameters.get("price"));setSize(search_parameters.get("price"));setPhoneNumber(search_parameters.get("phone_number"));
+      setName(search_parameters.get("name"));setPrice(search_parameters.get("price"));setSize(search_parameters.get("size"));
+      if (typeof window != "undefined"){setPhoneNumber(localStorage.getItem("phone_number"));}
     },[]);
-    let [quantity,setQuantity] = useState(1),username = "",input_refs = [useRef(),useRef()],[order_number,setOrderNumber] = useState("")
+    let [quantity,setQuantity] = useState(1),username = "",input_refs = [useRef(),useRef()],[order_number,setOrderNumber] = useState("");
     if (typeof window!=="undefined"){username = localStorage.getItem("username");}
     useEffect(()=>{
-      if (typeof window!=="undefined"){setOrderNumber(localStorage.getItem("order_number"));}
+      if (typeof window!="undefined"){
+        setOrderNumber(localStorage.getItem("order_number"));
+        if (order_number==null){setOrderNumber("1");}
+      }
     },[]);
     if (video_ref.current){video_ref.current.playbackRate = 0.76;}
     setTimeout(()=>{showAnimation(false)},2000);
     useEffect(()=>{document.title = "E-Galaxy - Buy"},[])
     function displayPicture(event){
       const listItems = event.target.parentNode.querySelectorAll("li");
+      setOrderNumber(`${Number(order_number)+1}`);
       if (event.target.style.listStyleType=="circle"){
         listItems.forEach(item => {
           item.style.listStyleType = "circle";
@@ -40,17 +45,17 @@ export default function ProductBuyers(){
         });
         event.target.style.listStyleType = "circle";
       }
-      console.log("Size: ",sizes_variable);
       listItems.forEach(item=>{
         if (item.style.listStyleType=="circle"){setSizesVariable(event.target.textContent);}
         if (item.style.listStyleType=="size"){setSizesVariable("");}
       });
     }
     function scrollDown(event){
-      window.scrollBy({top:550,behavior:"smooth"});showOrderDetails(true);setOrderNumber(`${order_number.slice(0,-1)}`+`${Number(order_number[String(order_number).length-1])+1}`)
-      /*if (Number(String(order_number).length-1)>=9){
-        setOrderNumber(`${order_number.slice(0,order_number.length-2)}`+`${0}`);
-      }*/
+      window.scrollBy({top:550,behavior:"smooth"});showOrderDetails(true);
+      if (order_number!=null){setOrderNumber(`${Number(order_number)+1}`);}
+      //console.log("Scrolled: ",Number(String(order_number[order_number.length-1]))+1);
+      console.log("Order Number_; ",order_number);
+      if (typeof window != "undefined"){localStorage.setItem("order_number",order_number);}
     }
     function colorButton1(event){event.target.style.backgroundColor = "rgb(120,120,255)",event.target.style.cursor = "pointer";}
     function discolorButton1(event){event.target.style.backgroundColor = "rgb(2, 2, 54, 1)";}
@@ -60,57 +65,53 @@ export default function ProductBuyers(){
                 <div style={{position:"relative",top:"-198vh",fontSize:"10vw"}}>Rs. {price}</div>,
                 //<div style={{position:"relative",top:"-196vh",fontSize:"5vw"}}>{size}</div>,
                 <div style={{position:"relative",top:"-196vh",fontSize:"3vw",display:"flex",gap:"60px",listStyleType:"circle",marginLeft:"45px"}} onClick={displayPicture} ref={sizes_ref}>
-                  {String(size).includes("2")&&<li>XXL</li>}
-                  {String(size).includes("1")&&<li>XL</li>}
-                  {String(size).includes("L")&&<li>L</li>}
-                  {String(size).includes("M")&&<li>M</li>}
-                  {String(size).includes("S")&&<li>S</li>}
+                  {String(size).includes("2X")&&<li>XXL</li>}
+                  {String(size).includes("1X")&&<li>XL</li>}
+                  {String(size).includes("Large")&&<li>L</li>}
+                  {String(size).includes("Medium")&&<li>M</li>}
+                  {String(size).includes("Small")&&<li>S</li>}
                 </div>,
                 <img src={`/${name}.png`} style={{width:"35vw",height:"35vw",position:"relative",top:"-275vh",left:"48vw"}} className="product_picture"></img>,
           ]
-          console.log("Size: ",size);console.log("Size Variable: ",sizes_variable);
         return product_info;
     }
     function selectPaymentMethod(event){
       for (let index=0;index<=list_refs.length-1;index++){list_refs[index].current.style.listStyleType = "circle";}
       event.target.style.listStyleType = "disc";
-      setPaymentMethod(event.target.textContent);console.log(event.target.textContent);
+      setPaymentMethod(event.target.textContent);
     }
     async function fetchData(){
-      let response = await fetch("https://e-galaxy-server.up.railway.app/api/orders",{
+      let response = await fetch("/api/orders",{
         method: "POST",
         headers: {"Content-Type":"application/json"},
-        body: JSON.stringify({"order":"","order_details":{"Product_Name":`${name}`,"Product_Price":`${price}`,"Product_Size":`${sizes_variable}`,"Quantity":`${quantity}`,"Address":`${address}`,"Landmark":`${landmark}`,"Username":`${username}`,"Order_Number":`${order_number}`,"Payment_Method":`${payment_method}`,"Phone_Number":`${phone_number}`}})
+        body: JSON.stringify({"order":"","order_details":{"Product_Name":`${name}`,"Product_Price":`${price}`,"Product_Size":`${sizes_variable}`,"Quantity":`${quantity}`,"Address":`${address}`,"Landmark":`${landmark}`,"Username":`${username}`,"Order_Number":`${username.slice(0,3)}${order_number}`,"Payment_Method":`${payment_method}`,"Phone_Number":`${phone_number}`}})
       });
       let data = await response.json();
       return data;
     }
     async function getData(){
       let data = await fetchData();
-      console.log("Data: ",data);
+      //console.log("Data: ",data);
       //if (data!=""||data!=null){window.location.href = "/"}
     }
     function placeOrder(event){
-      console.log("Order Number: ",order_number);
       if (event.target.textContent!="Order Placed"){getData();}
       event.target.textContent = "Order Placed";
     }
     function placeBuyButton(){
       let button = "";
       if ((sizes_variable=="XXL"||sizes_variable=="XL"||sizes_variable=="L"||sizes_variable=="M"||sizes_variable=="S")&&(payment_method!=""&&payment_method!=null)){
-        button = <div style={{borderRadius:"20px",width:"98vw",height:"30px",backgroundColor:"rgb(2, 2, 54, 1)",position:"relative",top:"-275vh",display:"flex",justifyContent:"center",alignItems:"center",marginTop:"50px",fontSize:"small"}} className="buy_button" onMouseEnter={colorButton1} onMouseLeave={discolorButton1} onClick={scrollDown}>Buy Now</div>
+        button = <div style={{borderRadius:"20px",width:"98vw",marginTop:"27px",height:"30px",backgroundColor:"rgb(2, 2, 54, 1)",position:"relative",top:"-275vh",display:"flex",justifyContent:"center",alignItems:"center",marginTop:"50px",fontSize:"small"}} className="buy_button" onMouseEnter={colorButton1} onMouseLeave={discolorButton1} onClick={scrollDown}>Buy Now</div>
       }
       return button;
     }
     function checkValue(event){
       event.target.value!=""?setShowButton(true):setShowButton(false);
       event.target.value!=""?setAddress(event.target.value):setAddress("");
-      console.log("Address: ",address);
     }
     function checkValue2(event){
       event.target.value!=""?setShowButton2(true):setShowButton2(false);
       event.target.value!=""?setLandmark(event.target.value):setLandmark("");
-      console.log("Landmark: ",landmark);
     }
     function showPOButton(){
       let code = "";
@@ -119,7 +120,6 @@ export default function ProductBuyers(){
       }
       return code;
     }
-    if (typeof window !== "undefined"){localStorage.setItem("order_number",order_number);}
     return(
         <>
           <div style={{width:"100vw",height:"100vh",overflow:"hidden"}} className="bg_video">

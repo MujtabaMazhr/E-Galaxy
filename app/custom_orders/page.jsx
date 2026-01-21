@@ -5,7 +5,7 @@ import "./page.css"
 export default function Orders(){
     let [orders_length,setOrdersLength] = useState(0),[orders,setOrders] = useState([]),[order_conditions,setOrderConditions] = useState([]);
     let order_conditions_array = [],input_refs = [useRef()],[orders_count,setOrdersCount] = useState("");
-    if (typeof window !== "undefined"){setOrdersCount(JSON.parse(localStorage.getItem("count")))}
+    useEffect(()=>{if (typeof window !== "undefined"){setOrdersCount(JSON.parse(localStorage.getItem("count")))}},[]);
     let order_sent = [],[server_discount_offer,setServerDiscountOffer] = useState("1"),[offer,setOffer] = useState("");
     let button_ref = [],[message,setMessage] = useState("");
     if (orders_count==null){setOrdersCount(-1);}
@@ -20,7 +20,7 @@ export default function Orders(){
     }
     //let [address,setAddress] = useState(),[landmark,setLandmark] = useState(),[name,setName] = useState(),[sizes_variable,setSizesVariable] = useState(),[quantity,setQuantity] = useState();
     async function fetchData(){
-        const fetching = await fetch("https://e-galaxy-server.up.railway.app/api/design_images");
+        const fetching = await fetch("/api/design_images");
         const response = await fetching.json();
         return response;
     }
@@ -33,7 +33,7 @@ export default function Orders(){
     }
     getData();//console.log("Username: ",username);
     async function fetchMessage(){
-        const fetching = await fetch("https://e-galaxy-server.up.railway.app/api/order_completion");
+        const fetching = await fetch("/api/order_completion");
         const response = await fetching.json();
         return response;
     }
@@ -51,7 +51,7 @@ export default function Orders(){
     for (let index=0;index<=orders_length-1;index++){order_conditions_array.push("Started...");}
     for (let index=0;index<=100;index++){button_ref.push(useRef());/*console.log("Button Ref's Index: ",index);console.log("Button Refs Array: ",button_ref);*/}
     async function postData(index){
-        const fetching = await fetch("https://e-galaxy-server.up.railway.app/api/deliveries",{
+        const fetching = await fetch("/api/deliveries",{
             method: "POST",
             headers: {"Content-Type":"application/json"},
             body: JSON.stringify({"order_delivery":"","order":{"Product_Name":`${orders[index].product_name}`,"Product_Price":`${orders[index].product_price}`,"Product_Size":`${orders[index].Product_Size}`,"Address":`${orders[index].address}`,"Quantity":`Custom Design`,"Landmark":`${orders[index].landmark}`,"Man_Index":`${input_refs[0].current.value}`,"Order_Number":`${orders[index].order_number}`,"Payment_Method":`${orders[index].payment_method}`}})
@@ -84,7 +84,7 @@ export default function Orders(){
                     <img src={`${orders[index].design}`} style={{width:"20vw"}}></img>
                     <div style={{marginLeft:"65px"}}>Username: {orders[index].username}</div>
                     <div style={{marginLeft:"65px"}}>Order Number: {orders[index].order_number}</div>
-                    <div style={{marginLeft:"65px"}}>Price: {orders[index].product_price}</div>
+                    <div style={{marginLeft:"65px"}}>Price: {String(orders[index].product_price).slice(String(orders[index].product_price).length-4,String(orders[index].product_price).length)}</div>
                     <div style={{marginLeft:"65px"}}>Size: {orders[index].product_size}</div>
                     <div style={{marginLeft:"65px"}}>Payment Method: {orders[index].payment_method}</div>
                     <div style={{marginLeft:"65px"}}>Address: {orders[index].address}</div>

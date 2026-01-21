@@ -23,6 +23,11 @@
     animation: logo_animation 1100ms ease-out 0s 1 alternate forwards;
     opacity: .3;
 }
+.discount_input::placeholder{
+    color: white;
+    font-family: "Saira",sans-serif;
+    font-weight: 1;
+}
 .Logo:hover{
     cursor: default;
 }
@@ -59,7 +64,8 @@
 }
 .Shirts{
     margin-left: 50vw;
-    width: 250px;
+    width: 220px;
+    height: 255px;
     z-index: 60;
 }
 .Prices{
@@ -80,8 +86,8 @@
 @keyframes shirt_animation{
     from {}
     to{
-        width: 270px;
-        height: 270px;
+        width: 235px;
+        height: 255px;
         margin-left: 49.5vw;
     }
 }
@@ -100,13 +106,13 @@
 }
 @keyframes reverse_shirt_animation{
     from {
-        width: 270px;
+        width: 220px;
         height: 270px;
         margin-left: 49.5vw;
     }
     to{
-        width: 250px;
-        height: 250px;
+        width: 220px;
+        height: 255px;
         margin-left: 50vw;
     }
 }

@@ -4,14 +4,20 @@ import "./page.css"
 
 export default function Delivery_Page(){
     let [orders,setOrders] = useState([]),[array,setArray] = useState([]),[profile_name,setProfileName] = useState("");
-    if (typeof window !== "undefined"){setProfileName(localStorage.getItem("delivery_boy_name"));}
+    useEffect(()=>{if (typeof window !== "undefined"){setProfileName(localStorage.getItem("delivery_boy_name"));}},[]);
+    useEffect(()=>{
+      if (typeof window !== "undefined"){
+        setProfileName(localStorage.getItem("delivery_boy_name"));
+        if (profile_name==null){setProfileName("");}
+      }
+    },[]);
     let [delivery_man,setDeliveryMan] = useState(""),array2 = [];
     let [product_name,setProductName] = useState(""),[product_price,setProductPrice] = useState(""),[quantity,setQuantity] = useState(""),[product_size,setProductSize] = useState(""),[address,setAddress] = useState(""),[landmark,setLandmark] = useState(""),[username,setUsername] = useState(""),[order_number,setOrderNumber] = useState(""),[payment_method,setPaymentMethod] = useState(""),[phone_number,setPhoneNumber] = useState("");
     let [order_completed,setOrderCompleted] = useState(false),[show_login,showLogin] = useState(false),input_ref = useRef();
     let previous_order_numbers = [];
-    if (profile_name==null){setProfileName("");}
+    //if (profile_name==null){setProfileName("");}
     async function fetchData(){
-        const fetching = await fetch("https://e-galaxy-server.up.railway.app/api/deliveries");
+        const fetching = await fetch("/api/deliveries");
         const response = await fetching.json();
         return response;
     }
@@ -24,7 +30,7 @@ export default function Delivery_Page(){
         console.log("Order Number: ",order_number);
     }
     async function postMessage(){
-        const fetching = await fetch("https://e-galaxy-server.up.railway.app/api/order_completion",{
+        const fetching = await fetch("/api/order_completion",{
             method: "POST",
             headers: {"Content-Type":"application/json"},
             body: JSON.stringify({"completion_message":`By ${profile_name} ${product_name}, ${product_price}, ${address}, ${landmark} Completed.`,"delivery_man":`${profile_name}`,"Order_Number":`${order_number}`})
@@ -94,11 +100,11 @@ export default function Delivery_Page(){
     }
     async function saveInfo(){
         if (input_ref.current.value!=""){
-            setProfileName(input_ref.current.value);
+          setProfileName(input_ref.current.value);
+          if (typeof window !== "undefined"){localStorage.setItem("delivery_boy_name",input_ref.current.value);}
         }
     }
     console.log("Profile Name: ",profile_name);
-    if (typeof window !== "undefined"){localStorage.setItem("delivery_boy_name",profile_name);}
     return(
         <>
           <div className="container">
@@ -106,8 +112,8 @@ export default function Delivery_Page(){
               <img src="/galaxia_logo.png" width={"62px"} height={"62px"} style={{marginTop:"5px",borderRadius:"50px"}}></img>
               <h1 style={{fontWeight:"1",marginLeft:"15px",marginTop:"15px"}}>E-Galaxia</h1>
             </div>
-            {profile_name==""&&login_board()}
-            {profile_name!=""&&<h1 style={{fontWeight:"1",marginTop:"45px",marginLeft:"20px"}}>Profile Name: {profile_name}</h1>}
+            {(profile_name==null||profile_name=="")&&login_board()}
+            {(profile_name!=""||profile_name!=null)&&<h1 style={{fontWeight:"1",marginTop:"45px",marginLeft:"20px"}}>Profile Name: {profile_name}</h1>}
             {order_completed==false&&showOrder()}
           </div>
         </>

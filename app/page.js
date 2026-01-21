@@ -5,11 +5,13 @@ import "./page.css"
 
 export default function Main() {
   let [username,setUsername] = useState(""),[phone_number,setPhoneNumber] = useState(""),[password,setPassword] = useState("");
-  if (typeof window !=="undefined"){setUsername(localStorage.getItem("username"));}
-  if (typeof window !=="undefined"){setPhoneNumber(localStorage.getItem("phone_number"));}
-  if (typeof window !=="undefined"){setPassword(localStorage.getItem("password"));}
+  useEffect(()=>{
+    if (typeof window !=="undefined"){setUsername(localStorage.getItem("username"));}
+    if (typeof window !=="undefined"){setPhoneNumber(localStorage.getItem("phone_number"));}
+    if (typeof window !=="undefined"){setPassword(localStorage.getItem("password"));}
+  },[]);
   let [profile_picture,setProfilePicture] = useState(""),[show_login_ui,setShowLoginUI] = useState(false);
-  if (typeof window!=="undefined"){setProfilePicture(localStorage.getItem("profile_picture"))}
+  useEffect(()=>{if (typeof window!=="undefined"){setProfilePicture(localStorage.getItem("profile_picture"))}},[]);
   let [select_picture,setSelectPicture] = useState(false),input_refs = [useRef(null),useRef(null),useRef(null)];
   let [show_error1,setShowError1] = useState(false),[show_error2,setShowError2] = useState(false),[show_error3,setShowError3] = useState(false);
   if (username==null){setUsername("");}
@@ -38,11 +40,11 @@ export default function Main() {
                 else{setShowError1(true);}
               }}></input>
               <input ref={input_refs[1]} className="input" placeholder="Enter Your Phone Number " style={{backgroundColor:"grey",border:"none",borderRadius:"15px",width:"84%",height:"7%"}} onKeyDown={(e)=>{if (e.key=="Enter"){input_refs[2].current.focus();}}} onChange={(e)=>{
-                if (String(e.target.value).length==11){console.log(e.target.value);setShowError2(false);}
+                if (String(e.target.value).length==11){setShowError2(false);}
                 else{setShowError2(true);}
               }}></input>
               <input ref={input_refs[2]} className="input" placeholder="Set a Password" style={{backgroundColor:"grey",border:"none",borderRadius:"15px",width:"84%",height:"7%"}} onChange={(e)=>{
-                if (String(e.target.value).length>=4){console.log(e.target.value);setShowError3(false);}
+                if (String(e.target.value).length>=4){setShowError3(false);}
                 else{setShowError3(true);}
               }}></input>
               <div style={{display:"flex",justifyContent:"center",width:"40%",height:"7%",backgroundColor:"white",borderRadius:"18px",color:"black",position:"relative",alignItems:"center",top:"25px",left:"31px",cursor:"pointer"}} onClick={(e)=>{if ((show_error1==false&&show_error2==false&&show_error3==false)){setSelectPicture(true);setUsername(input_refs[0].current.value);setPhoneNumber(input_refs[1].current.value);setPassword(input_refs[2].current.value);localStorage.setItem("username",input_refs[0].current.value);localStorage.setItem("phone_number",input_refs[1].current.value);localStorage.setItem("password",input_refs[2].current.value);}}}>Sign in</div>
@@ -77,7 +79,7 @@ export default function Main() {
   }
   return (
     <>
-      <div className="Container" style={{width:"100vw",height:"100vh"}} onClick={(e)=>{console.log("Username: ",username);}}>
+      <div className="Container" style={{width:"100vw",height:"100vh"}}>
         <div className="Logo" style={{display:"flex",marginLeft:"2vw",marginTop:"9vh",gap:"-10px",cursor:"default"}}>
           <img src="/galaxia_logo.png" width={"62px"} height={"62px"} style={{marginTop:"7px",borderRadius:"50px",opacity:".5",animation:"logo_animation 1250ms ease-in 0s infinite alternate forwards"}}></img>
           <h1 style={{fontWeight:"1",marginLeft:"15px",marginTop:"15px"}}>E-Galaxy</h1>
@@ -139,10 +141,10 @@ export default function Main() {
             <Link href={{pathname:"/"}}><div style={{marginLeft:"10px"}}>About Us</div></Link>
             <div style={{marginLeft:"100px",}}>Follow Us</div>
           </div>
-          <div style={{display:'flex',position:"relative",top:"-35px",left:"275px",gap:"15px",width:"100px"}}>
+          <div style={{display:'flex',position:"relative",top:"-35px",left:"275px",gap:"15px",width:"100px",flexWrap:"wrap"}}>
             <Link href={{pathname:"https://www.x.com/GalaxyE584"}}><img src="https://images.seeklogo.com/logo-png/49/2/twitter-x-logo-png_seeklogo-492397.png" style={{filter:"invert(1)",width:"30px",height:"30px",marginTop:"57px"}}></img></Link>
             <Link href={{pathname:"https://www.facebook.com/61580630284071/"}}><img src="/facebook_icon.png" style={{filter:"invert(1)",width:"42px",height:"42px",marginTop:"50px"}}></img></Link>
-            <Link href={{pathname:"https://www.instagram.com/egal.axy/"}}><img src="/instagram_icon.png" style={{filter:"invert(1)",width:"42px",height:"42px",marginTop:"50px"}}></img></Link>
+            <Link href={{pathname:"https://www.instagram.com/egal.axy/"}}><img src="/instagram_icon.png" style={{filter:"invert(1)",width:"42px",height:"42px",marginTop:"10px",marginLeft:"15px"}}></img></Link>
           </div>
           <div style={{marginLeft:"14px"}}>Copyright © 2025 E-Galaxy All rights reserved.</div>
           </div>

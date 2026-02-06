@@ -23,7 +23,10 @@ export default function Room6(){
       setOrderNumber()
     }*/
     async function getData(){
-      let data = await getResponse();
+      //let data = await getResponse();
+      let data = {
+        "message":[{"data1":[["The Red Toy"]],"data2":[["1499"]],"data3":[["Medium"]],"data4":[["Shirt"]],"data5":[["Token2"]]},{"data1":[["Washington Sky"]],"data2":[["1399"]],"data3":[["Medium"]],"data4":[["Shirt"]],"data5":[["Token1"]]},{"data1":[["Oranged V"]],"data2":[["1650"]],"data3":[["Medium"]],"data4":[["Shirt"]],"data5":[["Token4"]]},{"data1":[["Columbia Cantonment"]],"data2":[["1799"]],"data3":[["Medium"]],"data4":[["Shirt"]],"data5":[["Token5"]]}]
+      }
       //console.log("Received from Server: ",data.message);
       let names = [],prices = [],sizes = [];
       for (let index=0;index<=data.message.length-1;index++){
